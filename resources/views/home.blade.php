@@ -41,8 +41,7 @@
                 </div>
 
                 <div class="hero-content relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-center px-4 py-24 sm:px-6 lg:px-8">
-                    <p class="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold-300 backdrop-blur">
-                        <span class="h-1.5 w-1.5 rounded-full bg-gold-400"></span>
+                    <p class="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-gold-400">
                         {{ $slide['kicker'] }}
                     </p>
 
