@@ -1,5 +1,5 @@
 @php($percent = $campaign->progressPercent())
-<article class="reveal group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+<article class="reveal group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
     <a href="{{ route('campaigns.show', $campaign) }}" class="relative block aspect-[16/10] overflow-hidden">
         <img src="{{ asset($campaign->image) }}" alt="{{ $campaign->title }}" loading="lazy" decoding="async"
              class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
@@ -10,7 +10,7 @@
 
     <div class="flex flex-1 flex-col p-5">
         <h3 class="text-base font-bold leading-snug text-stone-900">
-            <a href="{{ route('campaigns.show', $campaign) }}" class="transition group-hover:text-brand-700">{{ $campaign->title }}</a>
+            <a href="{{ route('campaigns.show', $campaign) }}" class="transition after:absolute after:inset-0 after:content-[''] group-hover:text-brand-700">{{ $campaign->title }}</a>
         </h3>
         <p class="mt-2 line-clamp-2 text-sm text-stone-500">{{ $campaign->excerpt }}</p>
 
@@ -30,7 +30,7 @@
         <div class="mt-4 flex items-center justify-between border-t border-stone-100 pt-3 text-xs text-stone-500">
             <span class="flex items-center gap-1.5">
                 @include('partials.icon', ['name' => 'users', 'class' => 'h-3.5 w-3.5 text-brand-500'])
-                {{ $campaign->donorCount() }} donatur
+                {{ $campaign->donorCount() > 0 ? $campaign->donorCount().' donatur' : 'Jadilah donatur pertama' }}
             </span>
             @if ($campaign->ends_at)
                 <span class="flex items-center gap-1.5">
