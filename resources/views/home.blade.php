@@ -164,7 +164,7 @@
                 </p>
                 <h2 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Wakaf, Infaq & Shodaqoh</h2>
             </div>
-            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-10 grid grid-cols-2 gap-4 gap-y-6 sm:gap-6 lg:grid-cols-3">
                 @forelse ($campaigns as $campaign)
                     @include('partials.campaign-card', ['campaign' => $campaign])
                 @empty

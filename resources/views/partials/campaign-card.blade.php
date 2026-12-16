@@ -8,17 +8,17 @@
         </span>
     </a>
 
-    <div class="flex flex-1 flex-col p-5">
-        <h3 class="text-base font-bold leading-snug text-stone-900">
+    <div class="flex flex-1 flex-col p-4 sm:p-5">
+        <h3 class="text-sm font-bold leading-snug text-stone-900 sm:text-base">
             <a href="{{ route('campaigns.show', $campaign) }}" class="transition after:absolute after:inset-0 after:content-[''] group-hover:text-brand-700">{{ $campaign->title }}</a>
         </h3>
-        <p class="mt-2 line-clamp-2 text-sm text-stone-500">{{ $campaign->excerpt }}</p>
+        <p class="mt-2 line-clamp-2 text-xs text-stone-500 sm:text-sm">{{ $campaign->excerpt }}</p>
 
         <div class="mt-4">
             <div class="h-2 overflow-hidden rounded-full bg-stone-100">
                 <div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-700" style="width: {{ $percent }}%"></div>
             </div>
-            <div class="mt-2.5 flex items-baseline justify-between text-sm">
+            <div class="mt-2.5 flex items-baseline justify-between text-xs sm:text-sm">
                 <div>
                     <span class="text-xs text-stone-500">Terkumpul</span>
                     <p class="font-bold text-brand-700">{{ rupiah($campaign->collected_amount) }}</p>

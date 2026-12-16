@@ -161,7 +161,7 @@
         @if ($related->isNotEmpty())
             <div class="mt-16">
                 <h2 class="text-2xl font-bold tracking-tight text-stone-900">Program Terkait</h2>
-                <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="mt-6 grid grid-cols-2 gap-4 gap-y-6 sm:gap-6 lg:grid-cols-3">
                     @foreach ($related as $c)
                         @include('partials.campaign-card', ['campaign' => $c])
                     @endforeach
