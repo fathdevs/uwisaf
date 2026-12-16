@@ -1,0 +1,212 @@
+@extends('layouts.app')
+
+@section('title', 'Beranda')
+
+@section('content')
+    {{-- ===== HERO: rotating headline, Gates-style ===== --}}
+    <section data-hero data-interval="7000" class="relative isolate min-h-[92svh] overflow-hidden bg-brand-950 text-white">
+        @php
+            $slides = [
+                [
+                    'image' => 'images/hero-1.jpg',
+                    'kicker' => 'Selamat datang di UWISAF',
+                    'words' => ['Setiap', 'Rupiah', 'Menjadi', 'Ladang', 'Pahala', 'yang', 'Mengalir'],
+                    'sub' => 'Unit Wakaf, Infaq dan Shodaqoh Al Furqon Palembang, menghimpun kebaikan umat untuk pendidikan, kemanusiaan, dan dakwah.',
+                    'cta' => ['Bismillah, Saya Mau Donasi', route('donations.create', 'wakaf-lahan-smait-alfurqon')],
+                ],
+                [
+                    'image' => 'images/wakaf-lahan.jpg',
+                    'kicker' => 'Program unggulan',
+                    'words' => ['Wakafkan', 'Lahan', 'untuk', 'Generasi', 'Penghafal', 'Al-Qur\'an'],
+                    'sub' => 'Ikhtiar pembebasan lahan di Jl. Soleiman Amin Palembang untuk berdirinya SMAIT Al Furqon.',
+                    'cta' => ['Wakaf Sekarang', route('campaigns.show', 'wakaf-lahan-smait-alfurqon')],
+                ],
+                [
+                    'image' => 'images/masip.jpg',
+                    'kicker' => 'MASIP',
+                    'words' => ['Bisikan', 'Kecil', 'Anda,', 'Masa', 'Depan', 'Anak', 'Yatim'],
+                    'sub' => 'Beasiswa biaya sekolah untuk anak yatim dan dhuafa, dari TK, SD, SMP, hingga SMA di Al Furqon Palembang.',
+                    'cta' => ['Bantu Beasiswa', route('campaigns.show', 'masip-beasiswa-anak-yatim')],
+                ],
+            ];
+        @endphp
+
+        @foreach ($slides as $i => $slide)
+            <div data-slide {{ $i === 0 ? 'data-active' : '' }}
+                 class="hero-slide {{ $i === 0 ? 'is-active' : '' }} absolute inset-0">
+                <div class="hero-bg absolute inset-0">
+                @if ($i === 0)<img src="{{ asset($slide['image']) }}" alt="" fetchpriority="high" class="h-full w-full object-cover">@else<img src="{{ asset($slide['image']) }}" alt="" class="h-full w-full object-cover">@endif
+                    <div class="absolute inset-0 bg-gradient-to-r from-brand-950/90 via-brand-950/60 to-brand-950/20"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-brand-950/40"></div>
+                </div>
+
+                <div class="hero-content relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-center px-4 py-24 sm:px-6 lg:px-8">
+                    <p class="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold-300 backdrop-blur">
+                        <span class="h-1.5 w-1.5 rounded-full bg-gold-400"></span>
+                        {{ $slide['kicker'] }}
+                    </p>
+
+                    <h1 class="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                        @foreach ($slide['words'] as $wi => $word)
+                            <span class="hero-word" style="--word-i: {{ $wi }}">{{ $word }}{{ $loop->last ? '' : '&nbsp;' }}</span>
+                        @endforeach
+                    </h1>
+
+                    <p class="mt-6 max-w-xl text-base leading-relaxed text-brand-100/90 sm:text-lg">
+                        {{ $slide['sub'] }}
+                    </p>
+
+                    <div class="mt-9 flex flex-wrap items-center gap-4">
+                        <a href="{{ $slide['cta'][1] }}"
+                           class="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/30">
+                            {{ $slide['cta'][0] }}
+                            <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/>
+                            </svg>
+                        </a>
+                        <a href="{{ route('campaigns.index') }}"
+                           class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10">
+                            Lihat Semua Program
+                        </a>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+
+        {{-- progress indicators --}}
+        <div class="absolute bottom-8 left-1/2 z-10 flex w-[min(90%,42rem)] -translate-x-1/2 gap-2 px-4">
+            @foreach ($slides as $i => $slide)
+                <button data-slide-dot aria-label="Slide {{ $i + 1 }}"
+                        class="group relative h-1 flex-1 overflow-hidden rounded-full bg-white/25">
+                    <span class="hero-progress-fill absolute inset-0 rounded-full bg-gold-400 {{ $i === 0 ? 'is-active' : '' }}"></span>
+                </button>
+            @endforeach
+            <button data-hero-pause type="button" aria-pressed="false" aria-label="Jeda rotasi slide"
+                    class="ml-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 text-white/90 transition hover:bg-white/10">
+                <svg data-icon-pause class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6"/></svg>
+                <svg data-icon-play class="hidden h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72L19 12 8 5.14Z"/></svg>
+            </button>
+        </div>
+    </section>
+
+    {{-- ===== STATS ===== --}}
+    <section class="relative z-10 mx-auto -mt-16 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal grid gap-px overflow-hidden rounded-2xl bg-stone-200 shadow-xl shadow-stone-900/5 sm:grid-cols-3">
+            <div class="bg-white p-8 text-center">
+                <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Total Donasi Wakaf Terkumpul</p>
+                <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $totalWakaf }}" data-prefix="Rp ">Rp 0</p>
+            </div>
+            <div class="bg-white p-8 text-center">
+                <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Total Infaq & Shodaqoh Terkumpul</p>
+                <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $totalInfaq }}" data-prefix="Rp ">Rp 0</p>
+            </div>
+            <div class="bg-white p-8 text-center">
+                <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Program Aktif</p>
+                <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $campaigns->count() }}">0</p>
+            </div>
+        </div>
+    </section>
+
+    {{-- ===== HADITS QUOTE ===== --}}
+    <section class="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
+        <div class="reveal">
+            <svg class="mx-auto h-8 w-8 text-gold-500" fill="currentColor" viewBox="0 0 24 24"><path d="M9.5 8C7 8 5 10 5 12.5S7 17 9.5 17c.4 0 .8-.05 1.2-.15C10 19 8.5 20.5 6.5 21l1 2c4-1.5 7-5 7-10.5C14.5 10 12.5 8 9.5 8Zm10 0C17 8 15 10 15 12.5S17 17 19.5 17c.4 0 .8-.05 1.2-.15C20 19 18.5 20.5 16.5 21l1 2c4-1.5 7-5 7-10.5C24.5 10 22.5 8 19.5 8Z"/></svg>
+            <blockquote class="mt-6 text-xl font-medium leading-relaxed text-stone-700 sm:text-2xl">
+                “Wahai Sahabatku, siapa saja di antara kalian yang menyumbangkan hartanya untuk dapat membebaskan sumur itu, lalu menyumbangkannya untuk umat, maka akan mendapat surga-Nya Allah Ta'ala.”
+            </blockquote>
+            <p class="mt-4 text-sm font-semibold uppercase tracking-widest text-stone-500">HR. Muslim</p>
+        </div>
+    </section>
+
+    {{-- ===== FEATURED PROGRAMS ===== --}}
+    <section class="bg-white py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="reveal flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Program Pilihan</p>
+                    <h2 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Bismillah, Mulai dari Sini</h2>
+                    <p class="mt-3 max-w-xl text-stone-500">Program-program unggulan yang sedang menunggu ikhtiar terbaik dari Anda.</p>
+                </div>
+                <a href="{{ route('campaigns.index') }}" class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">
+                    Semua Program
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5 15.75 12l-7.5 7.5"/></svg>
+                </a>
+            </div>
+
+            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                @forelse ($featured as $campaign)
+                    @include('partials.campaign-card', ['campaign' => $campaign])
+                @empty
+                    <p class="col-span-full rounded-2xl border border-dashed border-stone-300 bg-stone-50 p-10 text-center text-sm text-stone-500">Belum ada program pilihan.</p>
+                @endforelse
+            </div>
+        </div>
+    </section>
+
+    {{-- ===== ALL PROGRAMS ===== --}}
+    <section class="py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center">
+                <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Semua Pilihan Kebaikan</p>
+                <h2 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Wakaf, Infaq & Shodaqoh</h2>
+            </div>
+            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @forelse ($campaigns as $campaign)
+                    @include('partials.campaign-card', ['campaign' => $campaign])
+                @empty
+                    <p class="col-span-full rounded-2xl border border-dashed border-stone-300 bg-stone-50 p-10 text-center text-sm text-stone-500">Belum ada program. Silakan kembali lagi nanti.</p>
+                @endforelse
+            </div>
+        </div>
+    </section>
+
+    {{-- ===== NEWS ===== --}}
+    <section class="bg-white py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="reveal flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Berita & Artikel</p>
+                    <h2 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Kabar Terbaru</h2>
+                </div>
+                <a href="{{ route('news.index') }}" class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">
+                    Semua Berita
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5 15.75 12l-7.5 7.5"/></svg>
+                </a>
+            </div>
+
+            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                @forelse ($posts as $post)
+                    <article class="reveal group">
+                        <a href="{{ route('news.show', $post) }}" class="block overflow-hidden rounded-2xl">
+                            <img src="{{ asset($post->image) }}" alt="{{ $post->title }}" loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105">
+                        </a>
+                        <p class="mt-4 text-xs font-semibold uppercase tracking-wide text-brand-600">{{ $post->category }} · {{ $post->published_at->translatedFormat('d M Y') }}</p>
+                        <h3 class="mt-1.5 font-bold leading-snug text-stone-900">
+                            <a href="{{ route('news.show', $post) }}" class="transition group-hover:text-brand-700">{{ $post->title }}</a>
+                        </h3>
+                        <p class="mt-2 line-clamp-2 text-sm text-stone-500">{{ $post->excerpt }}</p>
+                    </article>
+                @empty
+                    <p class="col-span-full rounded-2xl border border-dashed border-stone-300 bg-stone-50 p-10 text-center text-sm text-stone-500">Belum ada berita.</p>
+                @endforelse
+            </div>
+        </div>
+    </section>
+
+    {{-- ===== CTA BANNER ===== --}}
+    <section class="relative overflow-hidden bg-brand-900 py-20">
+        <div class="absolute inset-0 opacity-10">
+            <img src="{{ asset('images/hero-1.jpg') }}" alt="" loading="lazy" class="h-full w-full object-cover">
+        </div>
+        <div class="reveal relative mx-auto max-w-3xl px-4 text-center text-white sm:px-6">
+            <img src="{{ asset('images/logo.png') }}" alt="Logo UWISAF" width="512" height="512" class="mx-auto h-16 w-auto rounded-xl bg-white/10 p-1.5">
+            <h2 class="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">Terima Kasih, Donasi Anda Sangat Bermanfaat</h2>
+            <p class="mt-4 text-brand-100/90">Semakin banyak kita meringankan beban orang lain, maka percayalah bahwa Allah juga akan meringankan beban kita.</p>
+            <a href="{{ route('donations.create', 'wakaf-lahan-smait-alfurqon') }}"
+               class="mt-8 inline-flex items-center gap-2 rounded-full bg-gold-500 px-8 py-4 text-sm font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400">
+                Bismillah, Saya Mau Donasi
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg>
+            </a>
+        </div>
+    </section>
+@endsection

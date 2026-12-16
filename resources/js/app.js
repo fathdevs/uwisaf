@@ -1,0 +1,209 @@
+// UWISAF front-end interactions
+
+// ---- Hero slider (Gates-style rotating headlines) ----
+function initHero() {
+    const hero = document.querySelector('[data-hero]');
+    if (!hero) return;
+
+    const slides = [...hero.querySelectorAll('[data-slide]')];
+    const dots = [...hero.querySelectorAll('[data-slide-dot]')];
+    const fills = [...hero.querySelectorAll('.hero-progress-fill')];
+    const pauseBtn = hero.querySelector('[data-hero-pause]');
+    const interval = Number(hero.dataset.interval || 7000);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    let timer = null;
+    let paused = false;
+
+    const activate = (i) => {
+        index = (i + slides.length) % slides.length;
+        slides.forEach((s, n) => s.classList.toggle('is-active', n === index));
+        fills.forEach((f, n) => f.classList.toggle('is-active', n === index));
+    };
+
+    const play = () => {
+        clearInterval(timer);
+        if (paused || reduced) return;
+        timer = setInterval(() => activate(index + 1), interval);
+    };
+
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+            activate(i);
+            play();
+        });
+    });
+
+    if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+            paused = !paused;
+            pauseBtn.setAttribute('aria-pressed', String(paused));
+            pauseBtn.setAttribute('aria-label', paused ? 'Putar rotasi slide' : 'Jeda rotasi slide');
+            pauseBtn.querySelector('[data-icon-pause]').classList.toggle('hidden', paused);
+            pauseBtn.querySelector('[data-icon-play]').classList.toggle('hidden', !paused);
+            hero.classList.toggle('hero-paused', paused);
+            if (paused) clearInterval(timer);
+            else play();
+        });
+    }
+
+    hero.addEventListener('mouseenter', () => clearInterval(timer));
+    hero.addEventListener('mouseleave', play);
+
+    activate(0);
+    play();
+}
+
+// ---- Reveal on scroll ----
+function initReveal() {
+    const els = document.querySelectorAll('.reveal');
+    if (!els.length) return;
+
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    els.forEach((el) => io.observe(el));
+}
+
+// ---- Animated counters ----
+function initCounters() {
+    const counters = document.querySelectorAll('[data-count]');
+    if (!counters.length) return;
+
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            io.unobserve(entry.target);
+
+            const el = entry.target;
+            const target = Number(el.dataset.count);
+            const prefix = el.dataset.prefix ?? '';
+            const suffix = el.dataset.suffix ?? '';
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                el.textContent = prefix + new Intl.NumberFormat('id-ID').format(target) + suffix;
+                return;
+            }
+
+            const duration = 1600;
+            const start = performance.now();
+
+            const tick = (now) => {
+                const p = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = prefix + new Intl.NumberFormat('id-ID').format(Math.round(target * eased)) + suffix;
+                if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        });
+    }, { threshold: 0.4 });
+
+    counters.forEach((el) => io.observe(el));
+}
+
+// ---- Copy to clipboard ----
+function initCopy() {
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const text = btn.dataset.copy;
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+            }
+            const label = btn.querySelector('[data-copy-label]');
+            const original = label?.textContent;
+            if (label) {
+                label.textContent = 'Tersalin!';
+                btn.classList.add('!bg-brand-600', '!text-white');
+                setTimeout(() => {
+                    label.textContent = original;
+                    btn.classList.remove('!bg-brand-600', '!text-white');
+                }, 1800);
+            }
+        });
+    });
+}
+
+// ---- Donation amount presets ----
+function initAmountPresets() {
+    const form = document.querySelector('[data-donation-form]');
+    if (!form) return;
+
+    const chips = form.querySelectorAll('.amount-chip input');
+    const custom = form.querySelector('[data-amount-input]');
+
+    chips.forEach((chip) => {
+        chip.addEventListener('change', () => {
+            if (chip.checked) {
+                custom.value = chip.value;
+                custom.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        });
+    });
+
+    custom?.addEventListener('input', () => {
+        chips.forEach((c) => { c.checked = Number(c.value) === Number(custom.value.replace(/\D/g, '')); });
+    });
+
+    // Live formatted preview
+    const preview = form.querySelector('[data-amount-preview]');
+    custom?.addEventListener('input', () => {
+        const digits = custom.value.replace(/\D/g, '');
+        if (preview) preview.textContent = digits ? 'Rp ' + new Intl.NumberFormat('id-ID').format(Number(digits)) : 'Rp 0';
+    });
+}
+
+// ---- Payment countdown ----
+function initCountdown() {
+    const el = document.querySelector('[data-countdown]');
+    if (!el) return;
+
+    const deadline = new Date(el.dataset.deadline).getTime();
+    const render = () => {
+        const diff = deadline - Date.now();
+        if (diff <= 0) {
+            el.textContent = '00:00:00';
+            return;
+        }
+        const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        el.textContent = `${h}:${m}:${s}`;
+        requestAnimationFrame(() => setTimeout(render, 1000 - (Date.now() % 1000)));
+    };
+    render();
+}
+
+// ---- Mobile nav ----
+function initMobileNav() {
+    const toggle = document.querySelector('[data-nav-toggle]');
+    const menu = document.querySelector('[data-nav-menu]');
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        toggle.setAttribute('aria-expanded', String(open));
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initHero();
+    initReveal();
+    initCounters();
+    initCopy();
+    initAmountPresets();
+    initCountdown();
+    initMobileNav();
+});

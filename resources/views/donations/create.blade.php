@@ -1,0 +1,96 @@
+@extends('layouts.app')
+
+@section('title', 'Donasi: '.$campaign->title)
+
+@section('content')
+    <section class="bg-brand-950 py-12 text-white">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6">
+            <p class="text-xs font-bold uppercase tracking-widest text-gold-400">Langkah 1 dari 3 · Nominal & Data Donatur</p>
+            <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{{ $campaign->title }}</h1>
+        </div>
+    </section>
+
+    <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+        <form data-donation-form method="POST" action="{{ route('donations.store', $campaign) }}" class="space-y-8">
+            @csrf
+
+            {{-- Nominal --}}
+            <fieldset class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+                <legend class="px-2 text-sm font-bold text-stone-800">1. Masukkan Nominal Donasi</legend>
+
+                <div class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    @foreach ([50000, 100000, 500000, 1000000, 2500000, 5000000, 10000000, 25000000] as $preset)
+                        <label class="amount-chip flex cursor-pointer items-center justify-center rounded-xl border-2 border-stone-200 px-3 py-3 text-sm font-semibold text-stone-700 transition hover:border-brand-400">
+                            <input type="radio" name="preset" value="{{ $preset }}" class="sr-only">
+                            {{ rupiah($preset, false) }}
+                        </label>
+                    @endforeach
+                </div>
+
+                <div class="mt-4">
+                    <label for="amount" class="text-sm font-medium text-stone-700">Atau tulis nominal sendiri</label>
+                    <div class="mt-1.5 flex items-center overflow-hidden rounded-xl border-2 border-stone-200 focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600/20">
+                        <span class="pl-4 text-lg font-bold text-stone-500">Rp</span>
+                        <input data-amount-input id="amount" name="amount" type="text" inputmode="numeric" required
+                               value="{{ old('amount') }}" placeholder="100.000"
+                               class="w-full bg-transparent px-3 py-3.5 text-lg font-bold text-stone-900 outline-none">
+                    </div>
+                    <p data-amount-preview class="mt-2 text-sm font-semibold text-brand-700">Rp 0</p>
+                    @error('amount') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                </div>
+            </fieldset>
+
+            {{-- Data donatur --}}
+            <fieldset class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+                <legend class="px-2 text-sm font-bold text-stone-800">2. Data Donatur</legend>
+
+                <div class="mt-2 grid gap-4 sm:grid-cols-2">
+                    <div class="sm:col-span-2">
+                        <label for="donor_name" class="text-sm font-medium text-stone-700">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input id="donor_name" name="donor_name" type="text" required value="{{ old('donor_name') }}"
+                               placeholder="Nama Anda / Hamba Allah"
+                               class="mt-1.5 w-full rounded-xl border-2 border-stone-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20">
+                        @error('donor_name') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="donor_email" class="text-sm font-medium text-stone-700">Email</label>
+                        <input id="donor_email" name="donor_email" type="email" value="{{ old('donor_email') }}"
+                               placeholder="untuk kirim bukti donasi"
+                               class="mt-1.5 w-full rounded-xl border-2 border-stone-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20">
+                        @error('donor_email') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="donor_phone" class="text-sm font-medium text-stone-700">No. WhatsApp</label>
+                        <input id="donor_phone" name="donor_phone" type="tel" value="{{ old('donor_phone') }}"
+                               placeholder="08xx xxxx xxxx"
+                               class="mt-1.5 w-full rounded-xl border-2 border-stone-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20">
+                        @error('donor_phone') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="message" class="text-sm font-medium text-stone-700">Doa / Pesan (opsional)</label>
+                        <textarea id="message" name="message" rows="3" placeholder="Tuliskan doa terbaik Anda…"
+                                  class="mt-1.5 w-full rounded-xl border-2 border-stone-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20">{{ old('message') }}</textarea>
+                        @error('message') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                    </div>
+                    <label class="flex items-center gap-3 sm:col-span-2">
+                        <input type="hidden" name="is_anonymous" value="0">
+                        <input type="checkbox" name="is_anonymous" value="1" {{ old('is_anonymous') ? 'checked' : '' }}
+                               class="h-5 w-5 rounded border-stone-300 text-brand-600 focus:ring-brand-600">
+                        <span class="text-sm text-stone-700">Sembunyikan nama saya (tampil sebagai <em>Hamba Allah</em>)</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="flex flex-col gap-3 sm:flex-row-reverse">
+                <button type="submit"
+                        class="flex-1 rounded-full bg-brand-700 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800">
+                    Lanjut ke Pembayaran
+                </button>
+                <a href="{{ route('campaigns.show', $campaign) }}"
+                   class="rounded-full border border-stone-300 px-6 py-4 text-center text-sm font-semibold text-stone-600 transition hover:bg-stone-100">
+                    Kembali
+                </a>
+            </div>
+        </form>
+    </section>
+@endsection
