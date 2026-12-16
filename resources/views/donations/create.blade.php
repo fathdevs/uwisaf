@@ -57,7 +57,7 @@
                 <div class="mt-2 grid gap-4 sm:grid-cols-2">
                     <div class="sm:col-span-2">
                         <label for="donor_name" class="text-sm font-medium text-stone-700">Nama Lengkap <span class="text-red-500">*</span></label>
-                        <input id="donor_name" name="donor_name" type="text" required value="{{ old('donor_name', 'Donatur Demo') }}"
+                        <input id="donor_name" name="donor_name" type="text" required value="{{ old('donor_name', 'Hamba Allah') }}"
                                placeholder="Nama Anda / Hamba Allah"
                                class="mt-1.5 w-full rounded-xl border-2 border-stone-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20">
                         @error('donor_name') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
