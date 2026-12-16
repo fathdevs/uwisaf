@@ -10,6 +10,7 @@
             <div>
                 <p class="text-xs font-bold uppercase tracking-widest text-gold-400">Langkah 1 dari 3 · Nominal & Data Donatur</p>
                 <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{{ $campaign->title }}</h1>
+                <p class="mt-2 max-w-xl text-sm leading-relaxed text-brand-100/80">{{ $campaign->excerpt }}</p>
             </div>
         </div>
     </section>
