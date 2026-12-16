@@ -6,10 +6,10 @@
     @php
         $method = $donation->payment_method === 'bsi_va' ? 'va_bsi' : $donation->payment_method;
         $banks = [
-            'va_bsi' => ['BSI', '9292', 'bg-emerald-700'],
-            'va_bca' => ['BCA', '8808', 'bg-[#0b5aa6]'],
-            'va_mandiri' => ['Mandiri', '89508', 'bg-[#1a5ca8]'],
-            'va_bri' => ['BRI', '8877', 'bg-[#00529c]'],
+            'va_bsi' => ['BSI', '9292', 'bsi'],
+            'va_bca' => ['BCA', '8808', 'bca'],
+            'va_mandiri' => ['Mandiri', '89508', 'mandiri'],
+            'va_bri' => ['BRI', '8877', 'bri'],
         ];
         $isQris = $method === 'qris';
         $bank = $banks[$method] ?? $banks['va_bsi'];
@@ -40,12 +40,12 @@
 
             <div class="mt-6">
                 <div class="flex items-center justify-between">
-                    <h2 class="flex items-center gap-2 text-sm font-bold text-stone-800">
+                    <h2 class="flex items-center gap-2.5 text-sm font-bold text-stone-800">
                         @if ($isQris)
-                            <span class="flex h-6 items-center rounded bg-[#e31e24] px-1.5 text-[10px] font-black text-white">QRIS</span>
+                            <img src="{{ asset('images/banks/qris.svg') }}" alt="QRIS" class="h-6 w-auto object-contain">
                             Bayar via QRIS
                         @else
-                            <span class="flex h-6 w-6 items-center justify-center rounded-full {{ $bank[2] }} text-[10px] font-bold text-white">{{ strtoupper(substr($bank[0], 0, 3)) }}</span>
+                            <img src="{{ asset('images/banks/'.$bank[2].'.svg') }}" alt="{{ $bank[0] }}" class="h-6 w-auto object-contain">
                             Virtual Account {{ $bank[0] }}
                         @endif
                     </h2>

@@ -16,6 +16,9 @@ class DonationController extends Controller
 
     public function store(Request $request, Campaign $campaign)
     {
+        // Nominal dikirim terformat ("250.000") — ambil digit saja
+        $request->merge(['amount' => preg_replace('/\D/', '', (string) $request->input('amount'))]);
+
         $data = $request->validate([
             'amount' => ['required', 'integer', 'min:10000', 'max:10000000000'],
             'donor_name' => ['required', 'string', 'max:100'],

@@ -154,7 +154,9 @@ function initAmountPresets() {
     });
 
     custom?.addEventListener('input', () => {
-        chips.forEach((c) => { c.checked = Number(c.value) === Number(custom.value.replace(/\D/g, '')); });
+        const digits = custom.value.replace(/\D/g, '');
+        if (custom.value !== digits) custom.value = digits; // titik/koma langsung dibuang
+        chips.forEach((c) => { c.checked = Number(c.value) === Number(digits); });
     });
 
     // Live formatted preview

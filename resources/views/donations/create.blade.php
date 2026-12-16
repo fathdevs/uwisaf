@@ -101,7 +101,7 @@
                 <div class="mt-2 grid gap-3 sm:grid-cols-2">
                     <label class="method-card flex cursor-pointer items-center gap-4 rounded-xl border-2 border-stone-200 p-4 transition hover:border-brand-400">
                         <input type="radio" name="payment_method" value="qris" class="sr-only" {{ (old('payment_method') ?? 'va_bsi') === 'qris' ? 'checked' : '' }}>
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#e31e24] text-[11px] font-black tracking-tight text-white">QRIS</span>
+                        <img src="{{ asset('images/banks/qris.svg') }}" alt="QRIS" class="h-8 w-14 shrink-0 object-contain">
                         <span>
                             <span class="block text-sm font-bold text-stone-800">QRIS</span>
                             <span class="block text-xs text-stone-500">Scan via e-wallet / m-banking apa saja</span>
@@ -109,7 +109,7 @@
                     </label>
                     <label class="method-card flex cursor-pointer items-center gap-4 rounded-xl border-2 border-stone-200 p-4 transition hover:border-brand-400">
                         <input type="radio" name="payment_method" value="va_bsi" data-va class="sr-only" {{ in_array(old('payment_method') ?? 'va_bsi', ['va_bsi','va_bca','va_mandiri','va_bri']) ? 'checked' : '' }}>
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-700 text-sm font-black text-white">BSI</span>
+                        <img src="{{ asset('images/banks/bsi.svg') }}" alt="BSI" class="h-8 w-14 shrink-0 object-contain">
                         <span>
                             <span class="block text-sm font-bold text-stone-800">Virtual Account</span>
                             <span class="block text-xs text-stone-500">Transfer otomatis via nomor VA bank</span>
@@ -120,14 +120,14 @@
                 <div data-bank-picker class="mt-3 hidden">
                     <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
                     @foreach ([
-                        'va_bsi' => ['BSI', 'bg-emerald-700'],
-                        'va_bca' => ['BCA', 'bg-[#0b5aa6]'],
-                        'va_mandiri' => ['Mandiri', 'bg-[#1a5ca8]'],
-                        'va_bri' => ['BRI', 'bg-[#00529c]'],
-                    ] as $value => [$bank, $color])
-                        <label class="bank-chip flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-stone-200 px-3 py-2.5 text-sm font-semibold text-stone-700 transition hover:border-brand-400">
+                        'va_bsi' => 'bsi',
+                        'va_bca' => 'bca',
+                        'va_mandiri' => 'mandiri',
+                        'va_bri' => 'bri',
+                    ] as $value => $file)
+                        <label class="bank-chip flex cursor-pointer items-center justify-center rounded-xl border-2 border-stone-200 px-3 py-2.5 transition hover:border-brand-400">
                             <input type="radio" name="payment_method" value="{{ $value }}" class="sr-only" {{ (old('payment_method') ?? 'va_bsi') === $value ? 'checked' : '' }}>
-                            <span class="flex h-6 items-center rounded px-1.5 text-[10px] font-black text-white {{ $color }}">{{ $bank }}</span>
+                            <img src="{{ asset('images/banks/'.$file.'.svg') }}" alt="{{ strtoupper($file) }}" class="h-7 w-auto max-w-[72px] object-contain">
                         </label>
                     @endforeach
                     </div>
