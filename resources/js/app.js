@@ -144,6 +144,15 @@ function initAmountPresets() {
     const chips = form.querySelectorAll('.amount-chip input');
     const custom = form.querySelector('[data-amount-input]');
 
+    const syncChips = () => {
+        chips.forEach((c) => {
+            const label = c.closest('label');
+            label.classList.toggle('border-brand-600', c.checked);
+            label.classList.toggle('bg-brand-50', c.checked);
+            label.classList.toggle('text-brand-800', c.checked);
+        });
+    };
+
     chips.forEach((chip) => {
         chip.addEventListener('change', () => {
             if (chip.checked) {
@@ -157,6 +166,7 @@ function initAmountPresets() {
         const digits = custom.value.replace(/\D/g, '');
         if (custom.value !== digits) custom.value = digits; // titik/koma langsung dibuang
         chips.forEach((c) => { c.checked = Number(c.value) === Number(digits); });
+        syncChips();
     });
 
     // Live formatted preview
@@ -185,7 +195,9 @@ function initPaymentMethods() {
         radios.forEach((r) => {
             const label = r.closest('label');
             label.classList.toggle('border-brand-600', r.checked);
-            label.classList.toggle('bg-brand-50/60', r.checked);
+            label.classList.toggle('bg-brand-50', r.checked);
+            label.classList.toggle('ring-2', r.checked);
+            label.classList.toggle('ring-brand-600/25', r.checked);
         });
     };
 
