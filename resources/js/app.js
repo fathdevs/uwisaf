@@ -330,8 +330,13 @@ function initDonationToasts() {
         }, 5000);
     };
 
+    const schedule = () => {
+        const delays = [10, 30, 25, 15, 45];
+        setTimeout(() => { show(); schedule(); }, delays[Math.floor(Math.random() * delays.length)] * 1000);
+    };
+
     setTimeout(show, 3000);
-    setInterval(show, 10000);
+    schedule();
 }
 
 // ---- Mobile nav ----
