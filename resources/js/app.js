@@ -295,6 +295,44 @@ function initChatbot() {
     });
 }
 
+// ---- Dummy donation toast ----
+function initDonationToasts() {
+    const host = document.querySelector('[data-donation-toast]');
+    if (!host) return;
+    const people = [
+        ['Andi Saputra', 25000],
+        ['Budi Hartono', 50000],
+        ['Rina Oktaviani', 100000],
+        ['Joko Prasetyo', 150000],
+        ['Maya Anggraini', 25000],
+        ['Doni Kusuma', 200000],
+        ['Lina Sari', 75000],
+        ['Rudi Hidayat', 300000],
+    ];
+    const fmt = new Intl.NumberFormat('id-ID');
+    let last = -1;
+
+    const show = () => {
+        let i;
+        do { i = Math.floor(Math.random() * people.length); } while (i === last);
+        last = i;
+        const [name, amount] = people[i];
+        const el = document.createElement('div');
+        el.className = 'pointer-events-none flex items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-3 shadow-xl shadow-stone-900/10 opacity-0 translate-y-2 transition-all duration-300';
+        el.innerHTML = `<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">${name.charAt(0)}</span>`
+            + `<p class="text-sm text-stone-600"><span class="font-semibold text-stone-800">${name}</span> sudah berdonasi <span class="font-bold text-brand-700">Rp ${fmt.format(amount)}</span></p>`;
+        host.appendChild(el);
+        requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+        setTimeout(() => {
+            el.classList.add('opacity-0', 'translate-y-2');
+            setTimeout(() => el.remove(), 300);
+        }, 5000);
+    };
+
+    setTimeout(show, 3000);
+    setInterval(show, 10000);
+}
+
 // ---- Mobile nav ----
 function initMobileNav() {
     const toggle = document.querySelector('[data-nav-toggle]');
@@ -316,5 +354,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initPaymentMethods();
     initCountdown();
     initChatbot();
+    initDonationToasts();
     initMobileNav();
 });

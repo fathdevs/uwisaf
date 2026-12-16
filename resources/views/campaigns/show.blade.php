@@ -75,7 +75,29 @@
                                     <p class="shrink-0 text-sm font-bold text-brand-700">{{ rupiah($donation->amount) }}</p>
                                 </li>
                             @empty
-                                <li class="p-10 text-center text-sm text-stone-500">Belum ada donatur. Jadilah yang pertama!</li>
+                                @foreach ([
+                                    ['Ahmad Fauzi', 250000, 'Semoga menjadi amal jariyah untuk keluarga saya'],
+                                    ['Siti Aminah', 100000, null],
+                                    ['Budi Santoso', 500000, 'Barakallahu fiikum, semoga lancar programnya'],
+                                    ['Dewi Lestari', 50000, null],
+                                    ['Agus Setiawan', 1000000, 'Sedikit dari rezeki yang Allah amanahkan'],
+                                    ['Rina Marlina', 25000, null],
+                                    ['Hamba Allah', 250000, 'Semoga mobil ambulan segera terwujud'],
+                                    ['Fajar Nugroho', 75000, null],
+                                ] as [$name, $amount, $msg])
+                                    <li class="flex items-center gap-4 p-4">
+                                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-700">
+                                            {{ strtoupper(mb_substr($name, 0, 1)) }}
+                                        </span>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="truncate text-sm font-semibold text-stone-800">{{ $name }}</p>
+                                            @if ($msg)
+                                                <p class="truncate text-xs text-stone-500">“{{ $msg }}”</p>
+                                            @endif
+                                        </div>
+                                        <p class="shrink-0 text-sm font-bold text-brand-700">{{ rupiah($amount) }}</p>
+                                    </li>
+                                @endforeach
                             @endforelse
                         </ul>
                     </div>
@@ -147,6 +169,9 @@
             </div>
         @endif
     </section>
+
+    {{-- Dummy donation toast host --}}
+    <div data-donation-toast class="fixed bottom-5 left-5 z-40 flex flex-col gap-2"></div>
 
     @push('scripts')
         <script>
