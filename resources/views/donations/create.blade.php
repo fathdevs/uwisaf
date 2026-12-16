@@ -110,7 +110,6 @@
                     </label>
                     <label class="method-card flex cursor-pointer items-center gap-4 rounded-xl border-2 border-stone-200 p-4 transition hover:border-brand-400">
                         <input type="radio" name="payment_method" value="va_bsi" data-va class="sr-only" {{ in_array(old('payment_method') ?? 'va_bsi', ['va_bsi','va_bca','va_mandiri','va_bri']) ? 'checked' : '' }}>
-                        <img src="{{ asset('images/banks/bsi.svg') }}" alt="BSI" class="h-8 w-14 shrink-0 object-contain">
                         <span>
                             <span class="block text-sm font-bold text-stone-800">Virtual Account</span>
                             <span class="block text-xs text-stone-500">Transfer otomatis via nomor VA bank</span>
