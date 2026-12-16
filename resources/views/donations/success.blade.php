@@ -40,7 +40,8 @@
             </dl>
 
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="{{ route('campaigns.index') }}" class="flex-1 rounded-full bg-brand-700 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-800">
+                <a href="{{ route('campaigns.index') }}" class="flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-700 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-800">
+                    @include('partials.icon', ['name' => 'heart', 'class' => 'h-4 w-4'])
                     Donasi Program Lain
                 </a>
                 <a href="{{ route('home') }}" class="flex-1 rounded-full border border-stone-300 px-6 py-3.5 text-sm font-semibold text-stone-600 transition hover:bg-stone-100">

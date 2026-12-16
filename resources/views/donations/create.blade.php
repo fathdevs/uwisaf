@@ -16,7 +16,10 @@
 
             {{-- Nominal --}}
             <fieldset class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-                <legend class="px-2 text-sm font-bold text-stone-800">1. Masukkan Nominal Donasi</legend>
+                <legend class="flex items-center gap-2 px-2 text-sm font-bold text-stone-800">
+                    @include('partials.icon', ['name' => 'wallet', 'class' => 'h-4 w-4 text-brand-600'])
+                    1. Masukkan Nominal Donasi
+                </legend>
 
                 <div class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     @foreach ([50000, 100000, 500000, 1000000, 2500000, 5000000, 10000000, 25000000] as $preset)
@@ -42,7 +45,10 @@
 
             {{-- Data donatur --}}
             <fieldset class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-                <legend class="px-2 text-sm font-bold text-stone-800">2. Data Donatur</legend>
+                <legend class="flex items-center gap-2 px-2 text-sm font-bold text-stone-800">
+                    @include('partials.icon', ['name' => 'user', 'class' => 'h-4 w-4 text-brand-600'])
+                    2. Data Donatur
+                </legend>
 
                 <div class="mt-2 grid gap-4 sm:grid-cols-2">
                     <div class="sm:col-span-2">
@@ -83,8 +89,9 @@
 
             <div class="flex flex-col gap-3 sm:flex-row-reverse">
                 <button type="submit"
-                        class="flex-1 rounded-full bg-brand-700 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800">
+                        class="flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-700 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800">
                     Lanjut ke Pembayaran
+                    @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])
                 </button>
                 <a href="{{ route('campaigns.show', $campaign) }}"
                    class="rounded-full border border-stone-300 px-6 py-4 text-center text-sm font-semibold text-stone-600 transition hover:bg-stone-100">

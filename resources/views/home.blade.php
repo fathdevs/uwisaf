@@ -48,7 +48,7 @@
 
                     <h1 class="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
                         @foreach ($slide['words'] as $wi => $word)
-                            <span class="hero-word" style="--word-i: {{ $wi }}">{{ $word }}{{ $loop->last ? '' : '&nbsp;' }}</span>
+                            <span class="hero-word" style="--word-i: {{ $wi }}">{{ $word }}{!! $loop->last ? '' : '&nbsp;' !!}</span>
                         @endforeach
                     </h1>
 
@@ -93,14 +93,23 @@
     <section class="relative z-10 mx-auto -mt-16 max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="reveal grid gap-px overflow-hidden rounded-2xl bg-stone-200 shadow-xl shadow-stone-900/5 sm:grid-cols-3">
             <div class="bg-white p-8 text-center">
+                <span class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+                    @include('partials.icon', ['name' => 'wallet', 'class' => 'h-5 w-5'])
+                </span>
                 <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Total Donasi Wakaf Terkumpul</p>
                 <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $totalWakaf }}" data-prefix="Rp ">Rp 0</p>
             </div>
             <div class="bg-white p-8 text-center">
+                <span class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-gold-400/20 text-gold-600">
+                    @include('partials.icon', ['name' => 'gift', 'class' => 'h-5 w-5'])
+                </span>
                 <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Total Infaq & Shodaqoh Terkumpul</p>
                 <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $totalInfaq }}" data-prefix="Rp ">Rp 0</p>
             </div>
             <div class="bg-white p-8 text-center">
+                <span class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+                    @include('partials.icon', ['name' => 'layout-grid', 'class' => 'h-5 w-5'])
+                </span>
                 <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Program Aktif</p>
                 <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $campaigns->count() }}">0</p>
             </div>
@@ -123,7 +132,10 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="reveal flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Program Pilihan</p>
+                    <p class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-gold-600">
+                        @include('partials.icon', ['name' => 'sparkles', 'class' => 'h-4 w-4'])
+                        Program Pilihan
+                    </p>
                     <h2 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Bismillah, Mulai dari Sini</h2>
                     <p class="mt-3 max-w-xl text-stone-500">Program-program unggulan yang sedang menunggu ikhtiar terbaik dari Anda.</p>
                 </div>
@@ -147,7 +159,10 @@
     <section class="py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="reveal text-center">
-                <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Semua Pilihan Kebaikan</p>
+                <p class="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-widest text-gold-600">
+                    @include('partials.icon', ['name' => 'heart', 'class' => 'h-4 w-4'])
+                    Semua Pilihan Kebaikan
+                </p>
                 <h2 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Wakaf, Infaq & Shodaqoh</h2>
             </div>
             <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -165,7 +180,10 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="reveal flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-widest text-gold-600">Berita & Artikel</p>
+                    <p class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-gold-600">
+                        @include('partials.icon', ['name' => 'newspaper', 'class' => 'h-4 w-4'])
+                        Berita & Artikel
+                    </p>
                     <h2 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Kabar Terbaru</h2>
                 </div>
                 <a href="{{ route('news.index') }}" class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">

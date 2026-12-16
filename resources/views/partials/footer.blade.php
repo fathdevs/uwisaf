@@ -28,13 +28,19 @@
             <div>
                 <h3 class="text-sm font-semibold uppercase tracking-wider text-gold-400">Rekening Donasi</h3>
                 <ul class="mt-4 space-y-3 text-sm">
-                    <li class="rounded-xl bg-white/5 p-3">
-                        <p class="font-semibold text-white">Infaq Shodaqoh UWISAF</p>
-                        <p class="mt-0.5 text-brand-200">BSI · 9292818184</p>
+                    <li class="flex items-start gap-3 rounded-xl bg-white/5 p-3">
+                        @include('partials.icon', ['name' => 'banknote', 'class' => 'mt-0.5 h-5 w-5 shrink-0 text-gold-400'])
+                        <div>
+                            <p class="font-semibold text-white">Infaq Shodaqoh UWISAF</p>
+                            <p class="mt-0.5 text-brand-200">BSI · 9292818184</p>
+                        </div>
                     </li>
-                    <li class="rounded-xl bg-white/5 p-3">
-                        <p class="font-semibold text-white">Wakaf Infaq Shodaqoh Al Furqon</p>
-                        <p class="mt-0.5 text-brand-200">BSI · 9283839289</p>
+                    <li class="flex items-start gap-3 rounded-xl bg-white/5 p-3">
+                        @include('partials.icon', ['name' => 'banknote', 'class' => 'mt-0.5 h-5 w-5 shrink-0 text-gold-400'])
+                        <div>
+                            <p class="font-semibold text-white">Wakaf Infaq Shodaqoh Al Furqon</p>
+                            <p class="mt-0.5 text-brand-200">BSI · 9283839289</p>
+                        </div>
                     </li>
                 </ul>
             </div>
@@ -42,11 +48,11 @@
             <div>
                 <h3 class="text-sm font-semibold uppercase tracking-wider text-gold-400">Hubungi Kami</h3>
                 <ul class="mt-4 space-y-1 text-sm">
-                    <li><a href="https://wa.me/62882020655622" class="inline-block py-1 transition hover:text-white">WhatsApp: +62 882-0206-55622</a></li>
-                    <li><a href="https://www.instagram.com/uwisalfurqon" class="inline-block py-1 transition hover:text-white">Instagram @uwisalfurqon</a></li>
-                    <li><a href="https://www.tiktok.com/@uwis_alfurqon" class="inline-block py-1 transition hover:text-white">TikTok @uwis_alfurqon</a></li>
-                    <li><a href="https://www.youtube.com/@UnitWISAF" class="inline-block py-1 transition hover:text-white">YouTube UnitWISAF</a></li>
-                    <li><a href="https://www.facebook.com/share/1EGZQixqr3/" class="inline-block py-1 transition hover:text-white">Facebook UWISAF</a></li>
+                    <li><a href="https://wa.me/62882020655622" class="inline-flex items-center gap-2 py-1 transition hover:text-white">@include('partials.icon', ['name' => 'phone', 'class' => 'h-4 w-4 text-gold-400'])WhatsApp: +62 882-0206-55622</a></li>
+                    <li><a href="https://www.instagram.com/uwisalfurqon" class="inline-flex items-center gap-2 py-1 transition hover:text-white">@include('partials.icon', ['name' => 'instagram', 'class' => 'h-4 w-4 text-gold-400'])Instagram @uwisalfurqon</a></li>
+                    <li><a href="https://www.tiktok.com/@uwis_alfurqon" class="inline-flex items-center gap-2 py-1 transition hover:text-white">@include('partials.icon', ['name' => 'music', 'class' => 'h-4 w-4 text-gold-400'])TikTok @uwis_alfurqon</a></li>
+                    <li><a href="https://www.youtube.com/@UnitWISAF" class="inline-flex items-center gap-2 py-1 transition hover:text-white">@include('partials.icon', ['name' => 'youtube', 'class' => 'h-4 w-4 text-gold-400'])YouTube UnitWISAF</a></li>
+                    <li><a href="https://www.facebook.com/share/1EGZQixqr3/" class="inline-flex items-center gap-2 py-1 transition hover:text-white">@include('partials.icon', ['name' => 'facebook', 'class' => 'h-4 w-4 text-gold-400'])Facebook UWISAF</a></li>
                 </ul>
             </div>
         </div>

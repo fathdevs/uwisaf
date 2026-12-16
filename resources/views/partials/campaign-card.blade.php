@@ -28,11 +28,20 @@
         </div>
 
         <div class="mt-4 flex items-center justify-between border-t border-stone-100 pt-3 text-xs text-stone-500">
-            <span>{{ $campaign->donorCount() }} donatur</span>
+            <span class="flex items-center gap-1.5">
+                @include('partials.icon', ['name' => 'users', 'class' => 'h-3.5 w-3.5 text-brand-500'])
+                {{ $campaign->donorCount() }} donatur
+            </span>
             @if ($campaign->ends_at)
-                <span>Berakhir {{ $campaign->ends_at->translatedFormat('M Y') }}</span>
+                <span class="flex items-center gap-1.5">
+                    @include('partials.icon', ['name' => 'calendar', 'class' => 'h-3.5 w-3.5 text-brand-500'])
+                    Berakhir {{ $campaign->ends_at->translatedFormat('M Y') }}
+                </span>
             @else
-                <span>Program berkelanjutan</span>
+                <span class="flex items-center gap-1.5">
+                    @include('partials.icon', ['name' => 'infinity', 'class' => 'h-3.5 w-3.5 text-brand-500'])
+                    Program berkelanjutan
+                </span>
             @endif
         </div>
     </div>

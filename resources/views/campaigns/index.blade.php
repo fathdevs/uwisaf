@@ -5,7 +5,10 @@
 @section('content')
     <section class="bg-brand-950 py-16 text-white">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p class="text-xs font-bold uppercase tracking-widest text-gold-400">Program UWISAF</p>
+            <p class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-gold-400">
+                @include('partials.icon', ['name' => 'layout-grid', 'class' => 'h-4 w-4'])
+                Program UWISAF
+            </p>
             <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Pilih Ladang Kebaikan Anda</h1>
             <p class="mt-3 max-w-2xl text-brand-100/90">Wakaf, infaq, dan shodaqoh untuk pendidikan, kemanusiaan, dakwah, dan pemberdayaan ekonomi umat.</p>
         </div>

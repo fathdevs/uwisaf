@@ -24,7 +24,8 @@
 
         <div class="flex items-center gap-2">
             <a href="{{ route('donations.create', 'wakaf-lahan-smait-alfurqon') }}"
-               class="hidden rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800 hover:shadow-md sm:inline-flex">
+               class="hidden items-center gap-1.5 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800 hover:shadow-md sm:inline-flex">
+                @include('partials.icon', ['name' => 'heart', 'class' => 'h-4 w-4'])
                 Donasi Sekarang
             </a>
 
@@ -39,17 +40,19 @@
 
     <div data-nav-menu class="hidden border-t border-stone-200 bg-white px-4 pb-4 pt-2 md:hidden">
         @foreach ([
-            'Beranda' => route('home'),
-            'Program' => route('campaigns.index'),
-            'Berita & Artikel' => route('news.index'),
-            'Tentang' => route('about'),
-        ] as $label => $url)
-            <a href="{{ $url }}" class="block rounded-lg px-4 py-2.5 text-sm font-medium text-stone-700 hover:bg-brand-50 hover:text-brand-800">
+            'Beranda' => [route('home'), 'home'],
+            'Program' => [route('campaigns.index'), 'layout-grid'],
+            'Berita & Artikel' => [route('news.index'), 'newspaper'],
+            'Tentang' => [route('about'), 'info'],
+        ] as $label => [$url, $icon])
+            <a href="{{ $url }}" class="flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium text-stone-700 hover:bg-brand-50 hover:text-brand-800">
+                @include('partials.icon', ['name' => $icon, 'class' => 'h-5 w-5 text-brand-600'])
                 {{ $label }}
             </a>
         @endforeach
         <a href="{{ route('donations.create', 'wakaf-lahan-smait-alfurqon') }}"
-           class="mt-2 block rounded-full bg-brand-700 px-4 py-2.5 text-center text-sm font-semibold text-white">
+           class="mt-2 flex items-center justify-center gap-1.5 rounded-full bg-brand-700 px-4 py-2.5 text-center text-sm font-semibold text-white">
+            @include('partials.icon', ['name' => 'heart', 'class' => 'h-4 w-4'])
             Donasi Sekarang
         </a>
     </div>

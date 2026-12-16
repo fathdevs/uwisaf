@@ -18,7 +18,10 @@
                     <p class="text-2xl font-extrabold text-brand-800">{{ rupiah($donation->amount) }}</p>
                 </div>
                 <div class="text-right">
-                    <p class="text-xs text-stone-500">Bayar dalam</p>
+                    <p class="flex items-center justify-end gap-1.5 text-xs text-stone-500">
+                        @include('partials.icon', ['name' => 'clock', 'class' => 'h-3.5 w-3.5'])
+                        Bayar dalam
+                    </p>
                     <p data-countdown data-deadline="{{ $donation->created_at->addHours(24)->toIso8601String() }}" class="font-mono text-xl font-bold text-gold-600">24:00:00</p>
                 </div>
             </div>
@@ -55,7 +58,8 @@
             <form method="POST" action="{{ route('donations.settle', $donation->reference) }}" class="mt-8">
                 @csrf
                 <button type="submit"
-                        class="w-full rounded-full bg-gold-500 px-6 py-4 text-sm font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400">
+                        class="flex w-full items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-4 text-sm font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400">
+                    @include('partials.icon', ['name' => 'check-circle', 'class' => 'h-4 w-4'])
                     Saya Sudah Membayar
                 </button>
             </form>

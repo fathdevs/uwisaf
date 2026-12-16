@@ -31,11 +31,16 @@
                 {{-- Tabs --}}
                 <div x-data class="mt-8">
                     <div class="flex gap-1 overflow-x-auto rounded-xl bg-stone-100 p-1" role="tablist" aria-label="Informasi program">
-                        @foreach (['Deskripsi' => 'desc', 'Info Terbaru' => 'info', 'Donatur' => 'donatur'] as $label => $tab)
+                        @foreach ([
+                            ['Deskripsi', 'desc', 'file-text'],
+                            ['Info Terbaru', 'info', 'megaphone'],
+                            ['Donatur', 'donatur', 'users'],
+                        ] as [$label, $tab, $icon])
                             <button data-tab-btn="{{ $tab }}" id="tab-{{ $tab }}" type="button" role="tab"
                                     aria-selected="{{ $loop->first ? 'true' : 'false' }}" aria-controls="panel-{{ $tab }}"
                                     tabindex="{{ $loop->first ? '0' : '-1' }}"
-                                    class="whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold transition {{ $loop->first ? 'bg-white text-brand-800 shadow-sm' : 'text-stone-500 hover:text-stone-800' }}">
+                                    class="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold transition {{ $loop->first ? 'bg-white text-brand-800 shadow-sm' : 'text-stone-500 hover:text-stone-800' }}">
+                                @include('partials.icon', ['name' => $icon, 'class' => 'h-4 w-4'])
                                 {{ $label }}
                             </button>
                         @endforeach
@@ -94,11 +99,17 @@
 
                     <dl class="mt-5 grid grid-cols-2 gap-3 text-sm">
                         <div class="rounded-xl bg-stone-50 p-3">
-                            <dt class="text-xs text-stone-500">Target</dt>
+                            <dt class="flex items-center gap-1.5 text-xs text-stone-500">
+                                @include('partials.icon', ['name' => 'landmark', 'class' => 'h-3.5 w-3.5 text-brand-500'])
+                                Target
+                            </dt>
                             <dd class="mt-0.5 font-bold text-stone-800">{{ rupiah($campaign->target_amount) }}</dd>
                         </div>
                         <div class="rounded-xl bg-stone-50 p-3">
-                            <dt class="text-xs text-stone-500">Donatur</dt>
+                            <dt class="flex items-center gap-1.5 text-xs text-stone-500">
+                                @include('partials.icon', ['name' => 'users', 'class' => 'h-3.5 w-3.5 text-brand-500'])
+                                Donatur
+                            </dt>
                             <dd class="mt-0.5 font-bold text-stone-800">{{ $campaign->donorCount() }} orang</dd>
                         </div>
                     </dl>
