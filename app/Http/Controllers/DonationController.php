@@ -23,11 +23,12 @@ class DonationController extends Controller
             'donor_phone' => ['nullable', 'string', 'max:30'],
             'message' => ['nullable', 'string', 'max:500'],
             'is_anonymous' => ['nullable', 'boolean'],
+            'payment_method' => ['nullable', 'in:qris,va_bsi,va_bca,va_mandiri,va_bri'],
         ]);
 
         $data['campaign_id'] = $campaign->id;
         $data['status'] = 'pending';
-        $data['payment_method'] = 'bsi_va';
+        $data['payment_method'] = $data['payment_method'] ?? 'va_bsi';
         $data['reference'] = 'UWS-'.now()->format('ymd').'-'.strtoupper(substr(uniqid(), -6));
 
         $donation = Donation::create($data);

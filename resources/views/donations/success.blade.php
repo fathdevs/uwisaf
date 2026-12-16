@@ -27,7 +27,7 @@
                 <div class="flex justify-between"><dt class="text-stone-500">No. Referensi</dt><dd class="font-mono font-bold text-stone-800">{{ $donation->reference }}</dd></div>
                 <div class="flex justify-between"><dt class="text-stone-500">Nama Donatur</dt><dd class="font-semibold text-stone-800">{{ $donation->displayName() }}</dd></div>
                 <div class="flex justify-between"><dt class="text-stone-500">Nominal</dt><dd class="font-bold text-brand-700">{{ rupiah($donation->amount) }}</dd></div>
-                <div class="flex justify-between"><dt class="text-stone-500">Metode</dt><dd class="font-semibold text-stone-800">Virtual Account BSI</dd></div>
+                <div class="flex justify-between"><dt class="text-stone-500">Metode</dt><dd class="font-semibold text-stone-800">{{ ($donation->payment_method === 'bsi_va' ? 'va_bsi' : $donation->payment_method) === 'qris' ? 'QRIS' : 'Virtual Account '.(['va_bsi' => 'BSI', 'va_bca' => 'BCA', 'va_mandiri' => 'Mandiri', 'va_bri' => 'BRI'][$donation->payment_method === 'bsi_va' ? 'va_bsi' : $donation->payment_method] ?? 'BSI') }}</dd></div>
                 <div class="flex justify-between"><dt class="text-stone-500">Status</dt>
                     <dd>
                         @if ($donation->status === 'paid')

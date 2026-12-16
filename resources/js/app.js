@@ -168,6 +168,29 @@ function initAmountPresets() {
     if (custom?.value) custom.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
+// ---- Payment method toggle ----
+function initPaymentMethods() {
+    const form = document.querySelector('[data-donation-form]');
+    if (!form) return;
+    const radios = form.querySelectorAll('input[name="payment_method"]');
+    if (!radios.length) return;
+    const picker = form.querySelector('[data-bank-picker]');
+
+    const sync = () => {
+        const checked = form.querySelector('input[name="payment_method"]:checked');
+        if (!checked) return;
+        if (picker) picker.classList.toggle('hidden', !checked.value.startsWith('va_'));
+        radios.forEach((r) => {
+            const label = r.closest('label');
+            label.classList.toggle('border-brand-600', r.checked);
+            label.classList.toggle('bg-brand-50/60', r.checked);
+        });
+    };
+
+    radios.forEach((r) => r.addEventListener('change', sync));
+    sync();
+}
+
 // ---- Payment countdown ----
 function initCountdown() {
     const el = document.querySelector('[data-countdown]');
@@ -207,6 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCounters();
     initCopy();
     initAmountPresets();
+    initPaymentMethods();
     initCountdown();
     initMobileNav();
 });

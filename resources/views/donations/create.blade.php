@@ -91,6 +91,50 @@
                 </div>
             </fieldset>
 
+            {{-- Metode pembayaran --}}
+            <fieldset class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+                <legend class="flex items-center gap-2 px-2 text-sm font-bold text-stone-800">
+                    @include('partials.icon', ['name' => 'wallet', 'class' => 'h-4 w-4 text-brand-600'])
+                    3. Metode Pembayaran
+                </legend>
+
+                <div class="mt-2 grid gap-3 sm:grid-cols-2">
+                    <label class="method-card flex cursor-pointer items-center gap-4 rounded-xl border-2 border-stone-200 p-4 transition hover:border-brand-400">
+                        <input type="radio" name="payment_method" value="qris" class="sr-only" {{ (old('payment_method') ?? 'va_bsi') === 'qris' ? 'checked' : '' }}>
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#e31e24] text-[11px] font-black tracking-tight text-white">QRIS</span>
+                        <span>
+                            <span class="block text-sm font-bold text-stone-800">QRIS</span>
+                            <span class="block text-xs text-stone-500">Scan via e-wallet / m-banking apa saja</span>
+                        </span>
+                    </label>
+                    <label class="method-card flex cursor-pointer items-center gap-4 rounded-xl border-2 border-stone-200 p-4 transition hover:border-brand-400">
+                        <input type="radio" name="payment_method" value="va_bsi" data-va class="sr-only" {{ in_array(old('payment_method') ?? 'va_bsi', ['va_bsi','va_bca','va_mandiri','va_bri']) ? 'checked' : '' }}>
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-700 text-sm font-black text-white">BSI</span>
+                        <span>
+                            <span class="block text-sm font-bold text-stone-800">Virtual Account</span>
+                            <span class="block text-xs text-stone-500">Transfer otomatis via nomor VA bank</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div data-bank-picker class="mt-3 hidden">
+                    <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    @foreach ([
+                        'va_bsi' => ['BSI', 'bg-emerald-700'],
+                        'va_bca' => ['BCA', 'bg-[#0b5aa6]'],
+                        'va_mandiri' => ['Mandiri', 'bg-[#1a5ca8]'],
+                        'va_bri' => ['BRI', 'bg-[#00529c]'],
+                    ] as $value => [$bank, $color])
+                        <label class="bank-chip flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-stone-200 px-3 py-2.5 text-sm font-semibold text-stone-700 transition hover:border-brand-400">
+                            <input type="radio" name="payment_method" value="{{ $value }}" class="sr-only" {{ (old('payment_method') ?? 'va_bsi') === $value ? 'checked' : '' }}>
+                            <span class="flex h-6 items-center rounded px-1.5 text-[10px] font-black text-white {{ $color }}">{{ $bank }}</span>
+                        </label>
+                    @endforeach
+                    </div>
+                </div>
+                @error('payment_method') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+            </fieldset>
+
             <div class="flex flex-col gap-3 sm:flex-row-reverse">
                 <button type="submit"
                         class="flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-700 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800">
