@@ -214,6 +214,75 @@ function initCountdown() {
     render();
 }
 
+// ---- WhatsApp chatbot ----
+function initChatbot() {
+    const root = document.querySelector('[data-chatbot]');
+    if (!root) return;
+    const toggle = root.querySelector('[data-chatbot-toggle]');
+    const panel = root.querySelector('[data-chatbot-panel]');
+    const messages = root.querySelector('[data-chatbot-messages]');
+    const form = root.querySelector('[data-chatbot-form]');
+    const input = root.querySelector('[data-chatbot-input]');
+    const iconOpen = root.querySelector('[data-chatbot-icon-open]');
+    const iconClose = root.querySelector('[data-chatbot-icon-close]');
+    const waNumber = '62882020655622';
+
+    let step = 'name';
+    let name = '';
+    let origin = '';
+
+    const addMsg = (text, who) => {
+        const el = document.createElement('div');
+        el.className = who === 'bot'
+            ? 'max-w-[85%] rounded-2xl rounded-bl-md bg-white px-4 py-2.5 text-sm leading-relaxed text-stone-700 shadow-sm'
+            : 'ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-brand-700 px-4 py-2.5 text-sm leading-relaxed text-white';
+        el.textContent = text;
+        messages.appendChild(el);
+        messages.scrollTop = messages.scrollHeight;
+    };
+
+    const finish = () => {
+        const text = encodeURIComponent(`Assalamualaikum, saya ${name} dari ${origin}. Saya ingin bertanya tentang program donasi UWISAF.`);
+        addMsg(`Terima kasih, ${name}! Klik tombol di bawah untuk melanjutkan percakapan ke WhatsApp admin UWISAF.`, 'bot');
+        const btn = document.createElement('a');
+        btn.href = `https://wa.me/${waNumber}?text=${text}`;
+        btn.target = '_blank';
+        btn.rel = 'noopener';
+        btn.className = 'ml-auto flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:brightness-105';
+        btn.textContent = 'Chat WhatsApp Admin';
+        messages.appendChild(btn);
+        messages.scrollTop = messages.scrollHeight;
+        form.classList.add('hidden');
+    };
+
+    toggle.addEventListener('click', () => {
+        const open = panel.classList.toggle('hidden') === false;
+        toggle.setAttribute('aria-expanded', String(open));
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        if (open && !messages.childElementCount) {
+            addMsg('Assalamualaikum! Selamat datang di UWISAF. Boleh tahu nama Anda?', 'bot');
+            input.focus();
+        }
+    });
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const value = input.value.trim();
+        if (!value) return;
+        addMsg(value, 'user');
+        input.value = '';
+        if (step === 'name') {
+            name = value;
+            step = 'origin';
+            setTimeout(() => addMsg(`Hai, ${name}! Anda dari mana? (kota / instansi)`, 'bot'), 400);
+        } else if (step === 'origin') {
+            origin = value;
+            setTimeout(finish, 400);
+        }
+    });
+}
+
 // ---- Mobile nav ----
 function initMobileNav() {
     const toggle = document.querySelector('[data-nav-toggle]');
@@ -234,5 +303,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initAmountPresets();
     initPaymentMethods();
     initCountdown();
+    initChatbot();
     initMobileNav();
 });
