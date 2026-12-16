@@ -4,9 +4,13 @@
 
 @section('content')
     <section class="bg-brand-950 py-12 text-white">
-        <div class="mx-auto max-w-3xl px-4 sm:px-6">
-            <p class="text-xs font-bold uppercase tracking-widest text-gold-400">Langkah 1 dari 3 · Nominal & Data Donatur</p>
-            <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{{ $campaign->title }}</h1>
+        <div class="mx-auto flex max-w-3xl items-center gap-5 px-4 sm:px-6">
+            <img src="{{ asset($campaign->image) }}" alt="{{ $campaign->title }}" decoding="async"
+                 class="h-24 w-32 shrink-0 rounded-xl object-cover shadow-lg sm:h-28 sm:w-44">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-gold-400">Langkah 1 dari 3 · Nominal & Data Donatur</p>
+                <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{{ $campaign->title }}</h1>
+            </div>
         </div>
     </section>
 
@@ -22,10 +26,10 @@
                 </legend>
 
                 <div class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    @foreach ([50000, 100000, 500000, 1000000, 2500000, 5000000, 10000000, 25000000] as $preset)
+                    @foreach ([50000, 100000, 250000, 500000, 1000000, 2500000, 5000000] as $preset)
                         <label class="amount-chip flex cursor-pointer items-center justify-center rounded-xl border-2 border-stone-200 px-3 py-3 text-sm font-semibold text-stone-700 transition hover:border-brand-400">
                             <input type="radio" name="preset" value="{{ $preset }}" class="sr-only" {{ (old('preset') ?? '100000') == $preset ? 'checked' : '' }}>
-                            {{ rupiah($preset, false) }}
+                            {{ rupiah($preset) }}
                         </label>
                     @endforeach
                 </div>
