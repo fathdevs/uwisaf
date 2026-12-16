@@ -20,6 +20,7 @@
     </main>
 
     @include('partials.footer')
+    <div data-donation-toast class="fixed bottom-5 left-5 z-40 flex flex-col gap-2"></div>
     @include('partials.chatbot')
     @stack('scripts')
 </body>

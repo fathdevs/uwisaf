@@ -300,14 +300,14 @@ function initDonationToasts() {
     const host = document.querySelector('[data-donation-toast]');
     if (!host) return;
     const people = [
-        ['Andi Saputra', 25000],
-        ['Budi Hartono', 50000],
-        ['Rina Oktaviani', 100000],
-        ['Joko Prasetyo', 150000],
-        ['Maya Anggraini', 25000],
-        ['Doni Kusuma', 200000],
-        ['Lina Sari', 75000],
-        ['Rudi Hidayat', 300000],
+        ['Andi Saputra', 25000, 'Wakaf Mobil Ambulan Jenazah'],
+        ['Budi Hartono', 50000, 'MASIP: Beasiswa Anak Yatim & Dhuafa'],
+        ['Rina Oktaviani', 100000, 'Wakaf Mushaf Al-Qur\'an'],
+        ['Joko Prasetyo', 150000, 'Freedom Palestina'],
+        ['Maya Anggraini', 25000, 'KISAH: Kencleng Infaq & Shodaqoh Amalan Harian'],
+        ['Doni Kusuma', 200000, 'Wakaf Pembebasan Lahan SMAIT Al Furqon'],
+        ['Lina Sari', 75000, 'Wakaf Fasilitas Masjid'],
+        ['Rudi Hidayat', 300000, 'Totalitas Benahi: Tanggap Bencana Alam'],
     ];
     const fmt = new Intl.NumberFormat('id-ID');
     let last = -1;
@@ -316,11 +316,12 @@ function initDonationToasts() {
         let i;
         do { i = Math.floor(Math.random() * people.length); } while (i === last);
         last = i;
-        const [name, amount] = people[i];
+        const [name, amount, program] = people[i];
         const el = document.createElement('div');
         el.className = 'pointer-events-none flex items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-3 shadow-xl shadow-stone-900/10 opacity-0 translate-y-2 transition-all duration-300';
         el.innerHTML = `<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">${name.charAt(0)}</span>`
-            + `<p class="text-sm text-stone-600"><span class="font-semibold text-stone-800">${name}</span> sudah berdonasi <span class="font-bold text-brand-700">Rp ${fmt.format(amount)}</span></p>`;
+            + `<div class="min-w-0"><p class="text-sm text-stone-600"><span class="font-semibold text-stone-800">${name}</span> sudah berdonasi <span class="font-bold text-brand-700">Rp ${fmt.format(amount)}</span></p>`
+            + `<p class="truncate text-[11px] font-semibold text-gold-600">${program}</p></div>`;
         host.appendChild(el);
         requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
         setTimeout(() => {

@@ -171,8 +171,6 @@
     </section>
 
     {{-- Dummy donation toast host --}}
-    <div data-donation-toast class="fixed bottom-5 left-5 z-40 flex flex-col gap-2"></div>
-
     @push('scripts')
         <script>
             const tabs = [...document.querySelectorAll('[data-tab-btn]')];
