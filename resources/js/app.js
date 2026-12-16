@@ -163,6 +163,9 @@ function initAmountPresets() {
         const digits = custom.value.replace(/\D/g, '');
         if (preview) preview.textContent = digits ? 'Rp ' + new Intl.NumberFormat('id-ID').format(Number(digits)) : 'Rp 0';
     });
+
+    // Sync chips + preview with pre-filled amount
+    if (custom?.value) custom.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
 // ---- Payment countdown ----

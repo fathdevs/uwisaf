@@ -24,7 +24,7 @@
                 <div class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     @foreach ([50000, 100000, 500000, 1000000, 2500000, 5000000, 10000000, 25000000] as $preset)
                         <label class="amount-chip flex cursor-pointer items-center justify-center rounded-xl border-2 border-stone-200 px-3 py-3 text-sm font-semibold text-stone-700 transition hover:border-brand-400">
-                            <input type="radio" name="preset" value="{{ $preset }}" class="sr-only">
+                            <input type="radio" name="preset" value="{{ $preset }}" class="sr-only" {{ (old('preset') ?? '100000') == $preset ? 'checked' : '' }}>
                             {{ rupiah($preset, false) }}
                         </label>
                     @endforeach
@@ -35,7 +35,7 @@
                     <div class="mt-1.5 flex items-center overflow-hidden rounded-xl border-2 border-stone-200 focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600/20">
                         <span class="pl-4 text-lg font-bold text-stone-500">Rp</span>
                         <input data-amount-input id="amount" name="amount" type="text" inputmode="numeric" required
-                               value="{{ old('amount') }}" placeholder="100.000"
+                               value="{{ old('amount', '100.000') }}" placeholder="100.000"
                                class="w-full bg-transparent px-3 py-3.5 text-lg font-bold text-stone-900 outline-none">
                     </div>
                     <p data-amount-preview class="mt-2 text-sm font-semibold text-brand-700">Rp 0</p>
@@ -53,21 +53,21 @@
                 <div class="mt-2 grid gap-4 sm:grid-cols-2">
                     <div class="sm:col-span-2">
                         <label for="donor_name" class="text-sm font-medium text-stone-700">Nama Lengkap <span class="text-red-500">*</span></label>
-                        <input id="donor_name" name="donor_name" type="text" required value="{{ old('donor_name') }}"
+                        <input id="donor_name" name="donor_name" type="text" required value="{{ old('donor_name', 'Donatur Demo') }}"
                                placeholder="Nama Anda / Hamba Allah"
                                class="mt-1.5 w-full rounded-xl border-2 border-stone-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20">
                         @error('donor_name') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="donor_email" class="text-sm font-medium text-stone-700">Email</label>
-                        <input id="donor_email" name="donor_email" type="email" value="{{ old('donor_email') }}"
+                        <input id="donor_email" name="donor_email" type="email" value="{{ old('donor_email', 'donatur.demo@uwisaf.webw.web.id') }}"
                                placeholder="untuk kirim bukti donasi"
                                class="mt-1.5 w-full rounded-xl border-2 border-stone-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20">
                         @error('donor_email') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="donor_phone" class="text-sm font-medium text-stone-700">No. WhatsApp</label>
-                        <input id="donor_phone" name="donor_phone" type="tel" value="{{ old('donor_phone') }}"
+                        <input id="donor_phone" name="donor_phone" type="tel" value="{{ old('donor_phone', '081234567890') }}"
                                placeholder="08xx xxxx xxxx"
                                class="mt-1.5 w-full rounded-xl border-2 border-stone-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20">
                         @error('donor_phone') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
