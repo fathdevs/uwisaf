@@ -193,11 +193,13 @@ function initPaymentMethods() {
         if (!checked) return;
         if (picker) picker.classList.toggle('hidden', !checked.value.startsWith('va_'));
         radios.forEach((r) => {
+            // Kartu VA (data-va) tetap terlihat terpilih saat bank chip aktif
+            const isSelected = r.checked || (r.hasAttribute('data-va') && checked.value.startsWith('va_'));
             const label = r.closest('label');
-            label.classList.toggle('border-brand-600', r.checked);
-            label.classList.toggle('bg-brand-50', r.checked);
-            label.classList.toggle('ring-2', r.checked);
-            label.classList.toggle('ring-brand-600/25', r.checked);
+            label.classList.toggle('border-brand-600', isSelected);
+            label.classList.toggle('bg-brand-50', isSelected);
+            label.classList.toggle('ring-2', isSelected);
+            label.classList.toggle('ring-brand-600/25', isSelected);
         });
     };
 
@@ -351,6 +353,142 @@ function initMobileNav() {
     });
 }
 
+// ---- Donation wizard (3 langkah) ----
+function initDonationWizard() {
+    const form = document.querySelector('[data-donation-form]');
+    if (!form || !form.querySelector('[data-wizard-step]')) return;
+
+    const steps = [...form.querySelectorAll('[data-wizard-step]')];
+    const indicators = [...document.querySelectorAll('[data-step-ind]')];
+    const amountInput = form.querySelector('[data-amount-input]');
+    const nameInput = form.querySelector('#donor_name');
+    const emailInput = form.querySelector('#donor_email');
+    const anonInput = form.querySelector('input[name="is_anonymous"][value="1"]');
+    const submitBtn = form.querySelector('[data-submit-btn]');
+    const submitLabel = form.querySelector('[data-submit-label]');
+    const submitSpinner = form.querySelector('[data-submit-spinner]');
+    let current = 1;
+
+    const fmt = new Intl.NumberFormat('id-ID');
+
+    const setError = (field, msg) => {
+        const el = form.querySelector(`[data-field-error="${field}"]`);
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.toggle('hidden', !msg);
+    };
+
+    const clearErrors = () => ['amount', 'donor_name', 'donor_email', 'payment_method'].forEach((f) => setError(f, ''));
+
+    const amountDigits = () => Number((amountInput?.value || '').replace(/\D/g, ''));
+
+    const validateStep = (step) => {
+        if (step === 1) {
+            if (!amountDigits() || amountDigits() < 10000) {
+                setError('amount', 'Nominal donasi minimum Rp 10.000.');
+                amountInput?.focus();
+                return false;
+            }
+        }
+        if (step === 2) {
+            if (!nameInput.value.trim()) {
+                setError('donor_name', 'Nama donatur wajib diisi.');
+                nameInput.focus();
+                return false;
+            }
+            if (emailInput.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+                setError('donor_email', 'Format email tidak valid.');
+                emailInput.focus();
+                return false;
+            }
+        }
+        if (step === 3 && !form.querySelector('input[name="payment_method"]:checked')) {
+            setError('payment_method', 'Pilih metode pembayaran terlebih dahulu.');
+            return false;
+        }
+        return true;
+    };
+
+    const syncSummary = () => {
+        const amount = form.querySelector('[data-summary-amount]');
+        const name = form.querySelector('[data-summary-name]');
+        const method = form.querySelector('[data-summary-method]');
+        const checked = form.querySelector('input[name="payment_method"]:checked');
+
+        if (amount) amount.textContent = 'Rp ' + fmt.format(amountDigits() || 0);
+        if (name) {
+            const anon = anonInput?.checked;
+            name.textContent = anon ? 'Hamba Allah' : (nameInput.value.trim() || '—');
+        }
+        if (method) {
+            const labels = { qris: 'QRIS', va_bsi: 'Virtual Account BSI', va_bca: 'Virtual Account BCA', va_mandiri: 'Virtual Account Mandiri', va_bri: 'Virtual Account BRI' };
+            method.textContent = checked ? (labels[checked.value] ?? checked.value) : '—';
+        }
+    };
+
+    const goTo = (step) => {
+        current = step;
+        steps.forEach((s) => s.classList.toggle('is-active', Number(s.dataset.wizardStep) === step));
+        indicators.forEach((ind) => {
+            const n = Number(ind.dataset.stepInd);
+            const dot = ind.children[0];
+            const label = ind.children[1];
+            const done = n < step;
+            const active = n === step;
+            dot.className = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition '
+                + (done ? 'border-brand-600 bg-brand-600 text-white'
+                  : active ? 'border-brand-600 bg-white text-brand-700'
+                  : 'border-stone-200 bg-white text-stone-400');
+            dot.textContent = done ? '✓' : String(n);
+            if (label) label.className = 'hidden text-xs font-semibold transition sm:block ' + (done || active ? 'text-stone-700' : 'text-stone-400');
+        });
+        clearErrors();
+        syncSummary();
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    form.querySelectorAll('[data-wizard-next]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+            if (validateStep(current)) goTo(Math.min(current + 1, steps.length));
+        }));
+    form.querySelectorAll('[data-wizard-prev]').forEach((btn) =>
+        btn.addEventListener('click', () => goTo(Math.max(current - 1, 1))));
+
+    // Bersihkan error saat field diedit
+    amountInput?.addEventListener('input', () => setError('amount', ''));
+    nameInput?.addEventListener('input', () => setError('donor_name', ''));
+    emailInput?.addEventListener('input', () => setError('donor_email', ''));
+    form.querySelectorAll('input[name="payment_method"]').forEach((r) =>
+        r.addEventListener('change', () => setError('payment_method', '')));
+
+    // Ringkasan ikut berubah live
+    amountInput?.addEventListener('input', syncSummary);
+    nameInput?.addEventListener('input', syncSummary);
+    anonInput?.addEventListener('change', syncSummary);
+    form.querySelectorAll('input[name="payment_method"]').forEach((r) => r.addEventListener('change', syncSummary));
+
+    // Validasi final + kunci submit agar tidak dobel
+    form.addEventListener('submit', (e) => {
+        // Ulangi validasi semua langkah dari awal
+        for (let s = 1; s <= steps.length; s++) {
+            if (!validateStep(s)) {
+                e.preventDefault();
+                goTo(s);
+                return;
+            }
+        }
+        if (submitBtn.disabled) {
+            e.preventDefault();
+            return;
+        }
+        submitBtn.disabled = true;
+        if (submitLabel) submitLabel.textContent = 'Memproses…';
+        submitSpinner?.classList.remove('hidden');
+    });
+
+    goTo(1);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initHero();
     initReveal();
@@ -358,6 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCopy();
     initAmountPresets();
     initPaymentMethods();
+    initDonationWizard();
     initCountdown();
     initChatbot();
     initDonationToasts();

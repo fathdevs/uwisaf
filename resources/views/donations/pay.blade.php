@@ -17,7 +17,7 @@
     @endphp
     <section class="bg-brand-950 py-12 text-white">
         <div class="mx-auto max-w-2xl px-4 sm:px-6">
-            <p class="text-xs font-bold uppercase tracking-widest text-gold-400">Langkah 2 dari 3 · Pembayaran</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-gold-400">Langkah Terakhir · Pembayaran</p>
             <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Selesaikan Donasi Anda</h1>
         </div>
     </section>

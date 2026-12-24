@@ -144,18 +144,51 @@
                     @endif
 
                     <a href="{{ route('donations.create', $campaign) }}"
-                       class="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand-700 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800 hover:shadow-xl">
+                       class="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand-700 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
                         Tunaikan Sekarang
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg>
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg>
                     </a>
 
+                    {{-- Share --}}
                     <div class="mt-4 flex items-center justify-center gap-2 text-xs text-stone-500">
-                        <svg class="h-4 w-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                        <span class="font-medium">Bagikan:</span>
+                        <a href="https://wa.me/?text={{ urlencode($campaign->title.' — '.url()->current()) }}"
+                           target="_blank" rel="noopener"
+                           class="inline-flex items-center gap-1.5 rounded-full border border-stone-200 px-3 py-1.5 font-semibold text-stone-600 transition hover:border-brand-300 hover:text-brand-700">
+                            @include('partials.icon', ['name' => 'message-circle', 'class' => 'h-3.5 w-3.5'])
+                            WhatsApp
+                        </a>
+                        <button type="button" data-copy="{{ url()->current() }}"
+                                class="inline-flex items-center gap-1.5 rounded-full border border-stone-200 px-3 py-1.5 font-semibold text-stone-600 transition hover:border-brand-300 hover:text-brand-700">
+                            @include('partials.icon', ['name' => 'copy', 'class' => 'h-3.5 w-3.5'])
+                            <span data-copy-label>Salin Tautan</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-4 flex items-center justify-center gap-2 text-xs text-stone-500">
+                        <svg class="h-4 w-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
                         Donasi dikonfirmasi langsung oleh admin UWISAF
                     </div>
                 </div>
             </aside>
         </div>
+
+        {{-- Mobile sticky donate bar --}}
+        <div class="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white/95 p-3 backdrop-blur lg:hidden">
+            <div class="mx-auto flex max-w-7xl items-center gap-3">
+                <div class="min-w-0 flex-1">
+                    <p class="text-[11px] text-stone-500">Terkumpul</p>
+                    <p class="truncate text-sm font-bold text-brand-700">{{ rupiah($campaign->collected_amount) }} · {{ $campaign->progressPercent() }}%</p>
+                </div>
+                <a href="{{ route('donations.create', $campaign) }}"
+                   class="flex items-center gap-2 rounded-full bg-brand-700 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-700/25 transition hover:bg-brand-800">
+                    @include('partials.icon', ['name' => 'heart', 'class' => 'h-4 w-4'])
+                    Donasi
+                </a>
+            </div>
+        </div>
+        {{-- Spacer so sticky bar never covers content --}}
+        <div class="h-16 lg:hidden" aria-hidden="true"></div>
 
         {{-- Related --}}
         @if ($related->isNotEmpty())

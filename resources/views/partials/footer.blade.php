@@ -12,6 +12,9 @@
                 <p class="mt-4 text-sm leading-relaxed text-brand-200/80">
                     Menghimpun dan menyalurkan wakaf, infaq, dan shodaqoh umat untuk pendidikan, kemanusiaan, dan dakwah, dari Al Furqon Palembang untuk umat.
                 </p>
+                <p class="mt-4 text-xs leading-relaxed text-brand-300/70">
+                    Unit di bawah naungan Yayasan SIT Al Furqon Palembang.
+                </p>
             </div>
 
             <div>
@@ -28,20 +31,25 @@
             <div>
                 <h3 class="text-sm font-semibold uppercase tracking-wider text-gold-400">Rekening Donasi</h3>
                 <ul class="mt-4 space-y-3 text-sm">
-                    <li class="flex items-start gap-3 rounded-xl bg-white/5 p-3">
-                        @include('partials.icon', ['name' => 'banknote', 'class' => 'mt-0.5 h-5 w-5 shrink-0 text-gold-400'])
-                        <div>
-                            <p class="font-semibold text-white">Infaq Shodaqoh UWISAF</p>
-                            <p class="mt-0.5 text-brand-200">BSI · 9292818184</p>
-                        </div>
-                    </li>
-                    <li class="flex items-start gap-3 rounded-xl bg-white/5 p-3">
-                        @include('partials.icon', ['name' => 'banknote', 'class' => 'mt-0.5 h-5 w-5 shrink-0 text-gold-400'])
-                        <div>
-                            <p class="font-semibold text-white">Wakaf Infaq Shodaqoh Al Furqon</p>
-                            <p class="mt-0.5 text-brand-200">BSI · 9283839289</p>
-                        </div>
-                    </li>
+                    @foreach ([
+                        ['Infaq Shodaqoh UWISAF', 'BSI', '9292818184'],
+                        ['Wakaf Infaq Shodaqoh Al Furqon', 'BSI', '9283839289'],
+                    ] as [$name, $bank, $number])
+                        <li class="rounded-xl bg-white/5 p-3">
+                            <div class="flex items-start gap-3">
+                                @include('partials.icon', ['name' => 'banknote', 'class' => 'mt-0.5 h-5 w-5 shrink-0 text-gold-400'])
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-white">{{ $name }}</p>
+                                    <p class="mt-0.5 font-mono text-brand-200">{{ $bank }} · {{ $number }}</p>
+                                </div>
+                            </div>
+                            <button type="button" data-copy="{{ $number }}"
+                                    class="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold text-brand-100 transition hover:bg-white/10">
+                                @include('partials.icon', ['name' => 'copy', 'class' => 'h-3.5 w-3.5'])
+                                <span data-copy-label>Salin No. Rekening</span>
+                            </button>
+                        </li>
+                    @endforeach
                 </ul>
             </div>
 

@@ -3,7 +3,7 @@
 @section('title', 'Beranda')
 
 @section('content')
-    {{-- ===== HERO: rotating headline, Gates-style ===== --}}
+    {{-- ===== HERO: rotating headline ===== --}}
     <section data-hero data-interval="7000" class="relative isolate min-h-[92svh] overflow-hidden bg-brand-950 text-white">
         @php
             $slides = [
@@ -57,15 +57,15 @@
 
                     <div class="mt-9 flex flex-wrap items-center gap-4">
                         <a href="{{ $slide['cta'][1] }}"
-                           class="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/30">
+                           class="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400">
                             {{ $slide['cta'][0] }}
-                            <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/>
                             </svg>
                         </a>
                         <a href="{{ route('campaigns.index') }}"
-                           class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10">
-                            Lihat Semua Program
+                           class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                            Jelajahi Program
                         </a>
                     </div>
                 </div>
@@ -82,13 +82,13 @@
             @endforeach
             <button data-hero-pause type="button" aria-pressed="false" aria-label="Jeda rotasi slide"
                     class="ml-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 text-white/90 transition hover:bg-white/10">
-                <svg data-icon-pause class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6"/></svg>
-                <svg data-icon-play class="hidden h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72L19 12 8 5.14Z"/></svg>
+                <svg data-icon-pause class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6"/></svg>
+                <svg data-icon-play class="hidden h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12 8 5.14Z"/></svg>
             </button>
         </div>
     </section>
 
-    {{-- ===== STATS ===== --}}
+    {{-- ===== STATS (server-rendered real values, counter animates on top) ===== --}}
     <section class="relative z-10 mx-auto -mt-16 max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="reveal grid gap-px overflow-hidden rounded-2xl bg-stone-200 shadow-xl shadow-stone-900/5 sm:grid-cols-3">
             <div class="bg-white p-8 text-center">
@@ -96,21 +96,21 @@
                     @include('partials.icon', ['name' => 'wallet', 'class' => 'h-5 w-5'])
                 </span>
                 <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Total Donasi Wakaf Terkumpul</p>
-                <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $totalWakaf }}" data-prefix="Rp ">Rp 0</p>
+                <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $totalWakaf }}" data-prefix="Rp ">Rp {{ number_format($totalWakaf, 0, ',', '.') }}</p>
             </div>
             <div class="bg-white p-8 text-center">
                 <span class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-gold-400/20 text-gold-600">
                     @include('partials.icon', ['name' => 'gift', 'class' => 'h-5 w-5'])
                 </span>
                 <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Total Infaq & Shodaqoh Terkumpul</p>
-                <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $totalInfaq }}" data-prefix="Rp ">Rp 0</p>
+                <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $totalInfaq }}" data-prefix="Rp ">Rp {{ number_format($totalInfaq, 0, ',', '.') }}</p>
             </div>
             <div class="bg-white p-8 text-center">
                 <span class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                     @include('partials.icon', ['name' => 'layout-grid', 'class' => 'h-5 w-5'])
                 </span>
                 <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Program Aktif</p>
-                <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $campaigns->count() }}">0</p>
+                <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $activePrograms }}">{{ $activePrograms }}</p>
             </div>
         </div>
     </section>
@@ -118,7 +118,7 @@
     {{-- ===== HADITS QUOTE ===== --}}
     <section class="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
         <div class="reveal">
-            <svg class="mx-auto h-8 w-8 text-gold-500" fill="currentColor" viewBox="0 0 24 24"><path d="M9.5 8C7 8 5 10 5 12.5S7 17 9.5 17c.4 0 .8-.05 1.2-.15C10 19 8.5 20.5 6.5 21l1 2c4-1.5 7-5 7-10.5C14.5 10 12.5 8 9.5 8Zm10 0C17 8 15 10 15 12.5S17 17 19.5 17c.4 0 .8-.05 1.2-.15C20 19 18.5 20.5 16.5 21l1 2c4-1.5 7-5 7-10.5C24.5 10 22.5 8 19.5 8Z"/></svg>
+            <svg class="mx-auto h-8 w-8 text-gold-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 8C7 8 5 10 5 12.5S7 17 9.5 17c.4 0 .8-.05 1.2-.15C10 19 8.5 20.5 6.5 21l1 2c4-1.5 7-5 7-10.5C14.5 10 12.5 8 9.5 8Zm10 0C17 8 15 10 15 12.5S17 17 19.5 17c.4 0 .8-.05 1.2-.15C20 19 18.5 20.5 16.5 21l1 2c4-1.5 7-5 7-10.5C24.5 10 22.5 8 19.5 8Z"/></svg>
             <blockquote class="mt-6 text-xl font-medium leading-relaxed text-stone-700 sm:text-2xl">
                 “Wahai Sahabatku, siapa saja di antara kalian yang menyumbangkan hartanya untuk dapat membebaskan sumur itu, lalu menyumbangkannya untuk umat, maka akan mendapat surga-Nya Allah Ta'ala.”
             </blockquote>
@@ -140,7 +140,7 @@
                 </div>
                 <a href="{{ route('campaigns.index') }}" class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">
                     Semua Program
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5 15.75 12l-7.5 7.5"/></svg>
+                    @include('partials.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4'])
                 </a>
             </div>
 
@@ -154,28 +154,65 @@
         </div>
     </section>
 
-    {{-- ===== ALL PROGRAMS ===== --}}
+    {{-- ===== WHY UWISAF ===== --}}
     <section class="py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="reveal text-center">
+            <div class="reveal mx-auto max-w-2xl text-center">
                 <p class="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-widest text-gold-600">
-                    @include('partials.icon', ['name' => 'heart', 'class' => 'h-4 w-4'])
-                    Semua Pilihan Kebaikan
+                    @include('partials.icon', ['name' => 'shield-check', 'class' => 'h-4 w-4'])
+                    Mengapa UWISAF
                 </p>
-                <h2 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Wakaf, Infaq & Shodaqoh</h2>
+                <h2 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Amanah Mengelola Kebaikan Anda</h2>
+                <p class="mt-3 text-stone-500">Setiap rupiah yang Anda titipkan dikelola secara amanah dan disalurkan langsung kepada penerima manfaat.</p>
             </div>
-            <div class="mt-10 grid grid-cols-2 gap-4 gap-y-6 sm:gap-6 lg:grid-cols-3">
-                @forelse ($campaigns as $campaign)
-                    @include('partials.campaign-card', ['campaign' => $campaign])
-                @empty
-                    <p class="col-span-full rounded-2xl border border-dashed border-stone-300 bg-stone-50 p-10 text-center text-sm text-stone-500">Belum ada program. Silakan kembali lagi nanti.</p>
-                @endforelse
+
+            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach ([
+                    ['landmark', 'Unit Resmi Yayasan', 'UWISAF adalah unit penghimpunan dan penyaluran dana di bawah naungan Yayasan SIT Al Furqon Palembang.'],
+                    ['users', 'Penerima Manfaat Nyata', 'Dana disalurkan untuk pendidikan, anak yatim & dhuafa, kemanusiaan, dakwah, dan pemberdayaan ekonomi umat.'],
+                    ['check-circle', 'Penyaluran Langsung', 'Bantuan didistribusikan langsung oleh tim dan relawan UWISAF di lokasi penerima manfaat.'],
+                    ['shield-check', 'Kelola Transparan', 'Laporan kegiatan dan penyaluran rutin dipublikasikan melalui berita & kanal resmi UWISAF.'],
+                ] as [$icon, $title, $desc])
+                    <div class="reveal rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+                        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+                            @include('partials.icon', ['name' => $icon, 'class' => 'h-5 w-5'])
+                        </span>
+                        <h3 class="mt-4 font-bold text-stone-900">{{ $title }}</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-stone-500">{{ $desc }}</p>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>
 
+    {{-- ===== ALL PROGRAMS (non-featured) ===== --}}
+    @if ($campaigns->isNotEmpty())
+        <section class="bg-white py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center">
+                    <p class="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-widest text-gold-600">
+                        @include('partials.icon', ['name' => 'heart', 'class' => 'h-4 w-4'])
+                        Semua Pilihan Kebaikan
+                    </p>
+                    <h2 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Wakaf, Infaq & Shodaqoh</h2>
+                </div>
+                <div class="mt-10 grid grid-cols-2 gap-4 gap-y-6 sm:gap-6 lg:grid-cols-3">
+                    @foreach ($campaigns as $campaign)
+                        @include('partials.campaign-card', ['campaign' => $campaign])
+                    @endforeach
+                </div>
+                <div class="mt-10 text-center">
+                    <a href="{{ route('campaigns.index') }}" class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 px-6 py-3 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">
+                        Lihat Semua Program
+                        @include('partials.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4'])
+                    </a>
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- ===== NEWS ===== --}}
-    <section class="bg-white py-20">
+    <section class="py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="reveal flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -187,7 +224,7 @@
                 </div>
                 <a href="{{ route('news.index') }}" class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">
                     Semua Berita
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5 15.75 12l-7.5 7.5"/></svg>
+                    @include('partials.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4'])
                 </a>
             </div>
 
@@ -222,7 +259,7 @@
             <a href="{{ route('donations.create', 'wakaf-lahan-smait-alfurqon') }}"
                class="mt-8 inline-flex items-center gap-2 rounded-full bg-gold-500 px-8 py-4 text-sm font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400">
                 Bismillah, Saya Mau Donasi
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/></svg>
             </a>
         </div>
     </section>

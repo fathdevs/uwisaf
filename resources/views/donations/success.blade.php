@@ -31,9 +31,9 @@
                 <div class="flex justify-between"><dt class="text-stone-500">Status</dt>
                     <dd>
                         @if ($donation->status === 'paid')
-                            <span class="rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-800">Terkonfirmasi</span>
+                            <span class="rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-success">✓ Terkonfirmasi</span>
                         @else
-                            <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">Menunggu</span>
+                            <span class="rounded-full bg-stone-200 px-3 py-1 text-xs font-bold text-warning">⏳ Menunggu Pembayaran</span>
                         @endif
                     </dd>
                 </div>
