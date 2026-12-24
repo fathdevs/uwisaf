@@ -4,7 +4,7 @@
 
 @section('content')
     {{-- ===== HERO: rotating headline ===== --}}
-    <section data-hero data-interval="7000" class="relative isolate min-h-[92svh] overflow-hidden bg-brand-950 text-white">
+    <section data-hero data-interval="7000" class="relative isolate min-h-[100svh] overflow-hidden bg-brand-950 text-white">
         @php
             $slides = [
                 [
@@ -63,7 +63,7 @@
                     </div>
                 </div>
 
-                <div class="hero-content relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-between px-4 pb-16 pt-6 sm:px-6 sm:pb-20 sm:pt-10 lg:px-8">
+                <div class="hero-content relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-between px-4 pb-16 pt-6 sm:px-6 sm:pb-20 sm:pt-10 lg:px-8">
                     <div class="max-w-3xl">
                         <p class="mb-4 inline-flex rounded-full border border-gold-400/50 bg-brand-950/30 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400 backdrop-blur-sm sm:mb-5 sm:text-xs">
                             {{ $slide['badge'] }}
