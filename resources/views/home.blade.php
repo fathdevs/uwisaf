@@ -65,21 +65,21 @@
 
                 <div class="hero-content relative mx-auto flex min-h-[calc(100svh-65px)] max-w-7xl flex-col justify-between px-4 pb-10 pt-4 sm:px-6 sm:pb-20 sm:pt-10 lg:px-8">
                     <div class="max-w-3xl">
-                        <p class="mb-4 inline-flex rounded-full border border-gold-400/50 bg-brand-950/30 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400 backdrop-blur-sm sm:mb-5 sm:text-xs">
+                        <p class="mb-3 inline-flex rounded-full border border-gold-400/50 bg-brand-950/30 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400 backdrop-blur-sm sm:mb-5 sm:text-xs">
                             {{ $slide['badge'] }}
                         </p>
 
-                        <h1 class="text-[1.85rem] font-bold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
+                        <h1 class="text-[1.85rem] font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
                             @foreach ($slide['words'] as $wi => $word)
                                 <span class="hero-word" style="--word-i: {{ $wi }}">{{ $word }}{!! $loop->last ? '' : '&nbsp;' !!}</span>
                             @endforeach
                         </h1>
 
-                        <p class="mt-3.5 max-w-xl text-[13px] leading-relaxed text-white/75 sm:mt-5 sm:text-lg">
+                        <p class="mt-3 max-w-xl text-[13px] leading-relaxed text-white/75 sm:mt-5 sm:text-lg">
                             {{ $slide['sub'] }}
                         </p>
 
-                        <div class="mt-5 flex flex-wrap items-center gap-2 sm:mt-8 sm:gap-3">
+                        <div class="mt-4 flex flex-wrap items-center gap-2 sm:mt-8 sm:gap-3">
                             <a href="{{ $slide['cta'][1] }}"
                                class="group inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3.5 py-2.5 text-xs font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm">
                                 {{ $slide['cta'][0] }}
@@ -94,7 +94,7 @@
                         </div>
                     </div>
 
-                    <div class="mt-6 rounded-2xl border border-white/15 bg-white/10 p-4 shadow-xl shadow-brand-950/30 backdrop-blur-md sm:mt-8 sm:p-6">
+                    <div class="mt-3 rounded-2xl border border-white/15 bg-white/10 p-4 shadow-xl shadow-brand-950/30 backdrop-blur-md sm:mt-8 sm:p-6">
                         <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400 sm:text-xs">{{ $slide['card']['kicker'] }}</p>
                         <h2 class="mt-1 text-[15px] font-bold leading-snug text-white sm:mt-1.5 sm:text-xl">{{ $slide['card']['title'] }}</h2>
                         <p class="mt-1 text-xs leading-relaxed text-white/75 sm:text-sm">{{ $slide['card']['text'] }}</p>
