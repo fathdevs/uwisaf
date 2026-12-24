@@ -97,26 +97,26 @@
     {{-- ===== STATS (server-rendered real values, counter animates on top) ===== --}}
     <section class="relative z-10 mx-auto -mt-16 max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="reveal grid gap-px overflow-hidden rounded-2xl bg-stone-200 shadow-xl shadow-stone-900/5 sm:grid-cols-3">
-            <div class="bg-white p-8 text-center">
+            <div class="@container bg-white p-6 text-center sm:p-8">
                 <span class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                     @include('partials.icon', ['name' => 'wallet', 'class' => 'h-5 w-5'])
                 </span>
                 <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Total Donasi Wakaf Terkumpul</p>
-                <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $totalWakaf }}" data-prefix="Rp ">Rp {{ number_format($totalWakaf, 0, ',', '.') }}</p>
+                <p class="mt-3 whitespace-nowrap text-[clamp(0.95rem,10cqi,2.25rem)] font-extrabold tabular-nums tracking-tight text-brand-700" data-count="{{ $totalWakaf }}" data-prefix="Rp ">Rp {{ number_format($totalWakaf, 0, ',', '.') }}</p>
             </div>
-            <div class="bg-white p-8 text-center">
+            <div class="@container bg-white p-6 text-center sm:p-8">
                 <span class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-gold-400/20 text-gold-600">
                     @include('partials.icon', ['name' => 'gift', 'class' => 'h-5 w-5'])
                 </span>
                 <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Total Infaq & Shodaqoh Terkumpul</p>
-                <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $totalInfaq }}" data-prefix="Rp ">Rp {{ number_format($totalInfaq, 0, ',', '.') }}</p>
+                <p class="mt-3 whitespace-nowrap text-[clamp(0.95rem,10cqi,2.25rem)] font-extrabold tabular-nums tracking-tight text-brand-700" data-count="{{ $totalInfaq }}" data-prefix="Rp ">Rp {{ number_format($totalInfaq, 0, ',', '.') }}</p>
             </div>
-            <div class="bg-white p-8 text-center">
+            <div class="@container bg-white p-6 text-center sm:p-8">
                 <span class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                     @include('partials.icon', ['name' => 'layout-grid', 'class' => 'h-5 w-5'])
                 </span>
                 <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Program Aktif</p>
-                <p class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl" data-count="{{ $activePrograms }}">{{ $activePrograms }}</p>
+                <p class="mt-3 whitespace-nowrap text-[clamp(0.95rem,10cqi,2.25rem)] font-extrabold tabular-nums tracking-tight text-brand-700" data-count="{{ $activePrograms }}">{{ $activePrograms }}</p>
             </div>
         </div>
     </section>
