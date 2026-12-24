@@ -38,7 +38,7 @@
                 @if ($i === 0)<img src="{{ asset($slide['image']) }}" alt="" fetchpriority="high" class="h-full w-full object-cover">@else<img src="{{ asset($slide['image']) }}" alt="" class="h-full w-full object-cover">@endif
                     <div class="absolute inset-0 bg-gradient-to-r from-brand-950/90 via-brand-950/60 to-brand-950/20"></div>
                     <div class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-brand-950/40"></div>
-                    <div data-slide-loader class="absolute inset-0 z-10 flex items-center justify-center bg-brand-950" aria-hidden="true">
+                    <div data-slide-loader class="absolute inset-0 z-10 flex items-start justify-center bg-brand-950 pt-24" aria-hidden="true">
                         <svg class="h-10 w-10 animate-spin text-gold-400 motion-reduce:animate-none" viewBox="0 0 24 24" fill="none">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"/>
