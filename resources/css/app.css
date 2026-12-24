@@ -78,6 +78,15 @@ h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
 }
 
+/* Inactive slides stay in the stack but must not intercept clicks (otherwise the
+   last slide's buttons catch clicks meant for the visible slide). */
+.hero-slide {
+    pointer-events: none;
+}
+.hero-slide.is-active {
+    pointer-events: auto;
+}
+
 /* Hero slide word reveal */
 .hero-word {
     display: inline-block;
