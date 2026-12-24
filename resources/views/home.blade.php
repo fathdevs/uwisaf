@@ -9,24 +9,39 @@
             $slides = [
                 [
                     'image' => 'images/hero-1.jpg',
-                    'kicker' => 'Selamat datang di UWISAF',
                     'words' => ['Setiap', 'Rupiah', 'Menjadi', 'Ladang', 'Pahala', 'yang', 'Mengalir'],
                     'sub' => 'Unit Wakaf, Infaq dan Shodaqoh Al Furqon Palembang, menghimpun kebaikan umat untuk pendidikan, kemanusiaan, dan dakwah.',
                     'cta' => ['Bismillah, Saya Mau Donasi', route('donations.create', 'wakaf-lahan-smait-alfurqon')],
+                    'card' => [
+                        'kicker' => 'Wakaf • Infaq • Shodaqoh',
+                        'title' => 'Program Wakaf Infaq Shodaqoh Al-Furqon',
+                        'text' => 'Salurkan terbaik Anda untuk pendidikan, kemanusiaan, dan dakwah.',
+                        'cta' => route('donations.create', 'wakaf-lahan-smait-alfurqon'),
+                    ],
                 ],
                 [
                     'image' => 'images/wakaf-lahan.jpg',
-                    'kicker' => 'Program unggulan',
                     'words' => ['Wakafkan', 'Lahan', 'untuk', 'Generasi', 'Penghafal', 'Al-Qur\'an'],
                     'sub' => 'Ikhtiar pembebasan lahan di Jl. Soleiman Amin Palembang untuk berdirinya SMAIT Al Furqon.',
                     'cta' => ['Wakaf Sekarang', route('campaigns.show', 'wakaf-lahan-smait-alfurqon')],
+                    'card' => [
+                        'kicker' => 'Wakaf Pembebasan Lahan',
+                        'title' => 'Program Wakaf Infaq Shodaqoh Al-Furqon',
+                        'text' => 'Bantu berdirinya SMAIT Al Furqon, rumah bagi para penghafal Al-Qur\'an.',
+                        'cta' => route('donations.create', 'wakaf-lahan-smait-alfurqon'),
+                    ],
                 ],
                 [
                     'image' => 'images/masip.jpg',
-                    'kicker' => 'MASIP',
                     'words' => ['Bisikan', 'Kecil', 'Anda,', 'Masa', 'Depan', 'Anak', 'Yatim'],
                     'sub' => 'Beasiswa biaya sekolah untuk anak yatim dan dhuafa, dari TK, SD, SMP, hingga SMA di Al Furqon Palembang.',
                     'cta' => ['Bantu Beasiswa', route('campaigns.show', 'masip-beasiswa-anak-yatim')],
+                    'card' => [
+                        'kicker' => 'Pendaftaran Orang Tua Asuh',
+                        'title' => 'Program Wakaf Infaq Shodaqoh Al-Furqon',
+                        'text' => 'Bantu masa depan anak yatim & dhuafa menjadi Orang Tua Asuh.',
+                        'cta' => route('donations.create', 'masip-beasiswa-anak-yatim'),
+                    ],
                 ],
             ];
         @endphp
@@ -36,8 +51,7 @@
                  class="hero-slide {{ $i === 0 ? 'is-active' : '' }} absolute inset-0">
                 <div class="hero-bg absolute inset-0">
                 @if ($i === 0)<img src="{{ asset($slide['image']) }}" alt="" fetchpriority="high" class="h-full w-full object-cover">@else<img src="{{ asset($slide['image']) }}" alt="" class="h-full w-full object-cover">@endif
-                    <div class="absolute inset-0 bg-gradient-to-r from-brand-950/90 via-brand-950/60 to-brand-950/20"></div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-transparent to-brand-950/40"></div>
+                    <div class="absolute inset-0 bg-gradient-to-b from-brand-950/95 via-brand-950/30 to-brand-950/70"></div>
                     <div data-slide-loader class="absolute inset-0 z-10 flex items-start justify-center bg-brand-950 pt-24" aria-hidden="true">
                         <svg class="h-10 w-10 animate-spin text-gold-400 motion-reduce:animate-none" viewBox="0 0 24 24" fill="none">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
@@ -46,32 +60,43 @@
                     </div>
                 </div>
 
-                <div class="hero-content relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-center px-4 py-24 sm:px-6 lg:px-8">
-                    <p class="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-gold-400">
-                        {{ $slide['kicker'] }}
-                    </p>
+                <div class="hero-content relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-between px-4 pb-24 pt-24 sm:px-6 lg:px-8">
+                    <div class="max-w-3xl">
+                        <h1 class="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                            @foreach ($slide['words'] as $wi => $word)
+                                <span class="hero-word" style="--word-i: {{ $wi }}">{{ $word }}{!! $loop->last ? '' : '&nbsp;' !!}</span>
+                            @endforeach
+                        </h1>
 
-                    <h1 class="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-                        @foreach ($slide['words'] as $wi => $word)
-                            <span class="hero-word" style="--word-i: {{ $wi }}">{{ $word }}{!! $loop->last ? '' : '&nbsp;' !!}</span>
-                        @endforeach
-                    </h1>
+                        <p class="mt-5 max-w-xl text-base leading-relaxed text-brand-100/90 sm:text-lg">
+                            {{ $slide['sub'] }}
+                        </p>
 
-                    <p class="mt-6 max-w-xl text-base leading-relaxed text-brand-100/90 sm:text-lg">
-                        {{ $slide['sub'] }}
-                    </p>
+                        <div class="mt-8 flex flex-wrap items-center gap-3">
+                            <a href="{{ $slide['cta'][1] }}"
+                               class="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400">
+                                {{ $slide['cta'][0] }}
+                                <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/>
+                                </svg>
+                            </a>
+                            <a href="{{ route('campaigns.index') }}"
+                               class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                Jelajahi Program
+                            </a>
+                        </div>
+                    </div>
 
-                    <div class="mt-9 flex flex-wrap items-center gap-4">
-                        <a href="{{ $slide['cta'][1] }}"
-                           class="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400">
-                            {{ $slide['cta'][0] }}
-                            <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/>
+                    <div class="max-w-xl rounded-2xl border border-white/15 bg-white/10 p-5 shadow-xl shadow-brand-950/30 backdrop-blur-md sm:p-6">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400">{{ $slide['card']['kicker'] }}</p>
+                        <h2 class="mt-1.5 text-base font-bold text-white sm:text-lg">{{ $slide['card']['title'] }}</h2>
+                        <p class="mt-1 text-sm leading-relaxed text-white/75">{{ $slide['card']['text'] }}</p>
+                        <a href="{{ $slide['card']['cta'] }}"
+                           class="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                             </svg>
-                        </a>
-                        <a href="{{ route('campaigns.index') }}"
-                           class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                            Jelajahi Program
+                            Sedekah Sekarang
                         </a>
                     </div>
                 </div>
