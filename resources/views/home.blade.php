@@ -114,7 +114,7 @@
         @endforeach
 
         {{-- progress indicators --}}
-        <div class="absolute bottom-8 left-1/2 z-10 flex w-[min(90%,42rem)] -translate-x-1/2 gap-2 px-4">
+        <div class="absolute left-4 top-3 z-20 flex w-40 items-center gap-1.5 sm:left-6 sm:top-4 sm:w-56">
             @foreach ($slides as $i => $slide)
                 <button data-slide-dot aria-label="Slide {{ $i + 1 }}"
                         class="group relative h-1 flex-1 overflow-hidden rounded-full bg-white/25">
@@ -122,9 +122,9 @@
                 </button>
             @endforeach
             <button data-hero-pause type="button" aria-pressed="false" aria-label="Jeda rotasi slide"
-                    class="ml-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 text-white/90 transition hover:bg-white/10">
-                <svg data-icon-pause class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6"/></svg>
-                <svg data-icon-play class="hidden h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12 8 5.14Z"/></svg>
+                    class="ml-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/30 text-white/90 transition hover:bg-white/10">
+                <svg data-icon-pause class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6"/></svg>
+                <svg data-icon-play class="hidden h-3 w-3" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12 8 5.14Z"/></svg>
             </button>
         </div>
     </section>
