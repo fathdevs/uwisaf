@@ -17,6 +17,7 @@
                         'kicker' => 'Wakaf • Infaq • Shodaqoh',
                         'title' => 'Program Wakaf Infaq Shodaqoh Al-Furqon',
                         'text' => 'Salurkan terbaik Anda untuk pendidikan, kemanusiaan, dan dakwah.',
+                        'label' => 'Sedekah Sekarang',
                         'cta' => route('donations.create', 'wakaf-lahan-smait-alfurqon'),
                     ],
                 ],
@@ -30,6 +31,7 @@
                         'kicker' => 'Wakaf Pembebasan Lahan',
                         'title' => 'Program Wakaf Infaq Shodaqoh Al-Furqon',
                         'text' => 'Bantu berdirinya SMAIT Al Furqon, rumah bagi para penghafal Al-Qur\'an.',
+                        'label' => 'Sedekah Wakaf Lahan',
                         'cta' => route('donations.create', 'wakaf-lahan-smait-alfurqon'),
                     ],
                 ],
@@ -43,6 +45,7 @@
                         'kicker' => 'Pendaftaran Orang Tua Asuh',
                         'title' => 'Program Wakaf Infaq Shodaqoh Al-Furqon',
                         'text' => 'Bantu masa depan anak yatim & dhuafa menjadi Orang Tua Asuh.',
+                        'label' => 'Sedekah Program MASIP',
                         'cta' => route('donations.create', 'masip-beasiswa-anak-yatim'),
                     ],
                 ],
@@ -63,7 +66,7 @@
                     </div>
                 </div>
 
-                <div class="hero-content relative mx-auto flex min-h-[calc(100svh-65px)] max-w-7xl flex-col justify-between px-4 pb-16 pt-2 sm:px-6 sm:pb-20 sm:pt-10 lg:px-8">
+                <div class="hero-content relative mx-auto flex min-h-[calc(100svh-65px)] max-w-7xl flex-col justify-between px-4 pb-28 pt-10 sm:px-6 sm:pb-20 sm:pt-10 lg:px-8">
                     <div class="max-w-3xl">
                         <p class="mb-3 inline-flex rounded-full border border-gold-400/50 bg-brand-950/30 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400 backdrop-blur-sm sm:mb-5 sm:text-xs">
                             {{ $slide['badge'] }}
@@ -103,7 +106,7 @@
                             <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                             </svg>
-                            Sedekah Sekarang
+                            {{ $slide['card']['label'] }}
                         </a>
                     </div>
                 </div>
