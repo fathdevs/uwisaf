@@ -79,16 +79,16 @@
                             {{ $slide['sub'] }}
                         </p>
 
-                        <div class="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
+                        <div class="mt-5 flex flex-wrap items-center gap-2 sm:mt-8 sm:gap-3">
                             <a href="{{ $slide['cta'][1] }}"
-                               class="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-4 py-2.5 text-xs font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 sm:px-7 sm:py-3.5 sm:text-sm">
+                               class="group inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3.5 py-2.5 text-xs font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm">
                                 {{ $slide['cta'][0] }}
                                 <svg class="h-3.5 w-3.5 transition group-hover:translate-x-0.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3"/>
                                 </svg>
                             </a>
                             <a href="{{ route('campaigns.index') }}"
-                               class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7 sm:py-3.5 sm:text-sm">
+                               class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7 sm:py-3.5 sm:text-sm">
                                 Jelajahi Program
                             </a>
                         </div>
