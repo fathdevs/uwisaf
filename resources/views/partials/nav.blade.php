@@ -1,7 +1,7 @@
 <header class="sticky top-0 z-40 border-b border-white/10 bg-gradient-to-r from-brand-950/95 via-brand-900/90 to-brand-950/95 text-white shadow-lg shadow-brand-950/20 backdrop-blur-md">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo UWISAF" width="512" height="512" class="h-10 w-auto">
+            <img src="{{ asset('images/logo.png') }}" alt="Logo UWISAF" width="512" height="512" class="h-10 w-10 rounded-full object-cover ring-1 ring-white/20">
             <span class="hidden flex-col leading-tight sm:flex">
                 <span class="text-lg font-bold tracking-tight text-white">UWISAF</span>
                 <span class="text-[10px] font-medium uppercase tracking-widest text-white/60">Al Furqon Palembang</span>
