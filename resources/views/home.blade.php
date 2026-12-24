@@ -68,21 +68,21 @@
 
                 <div class="hero-content relative mx-auto flex min-h-[calc(100svh-65px)] max-w-7xl flex-col justify-between px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-10 lg:px-8">
                     <div class="max-w-3xl">
-                        <p class="mb-3 inline-flex rounded-full border border-gold-400/50 bg-brand-950/30 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400 backdrop-blur-sm sm:mb-5 sm:text-xs">
+                        <p class="mb-2 inline-flex rounded-full border border-gold-400/50 bg-brand-950/30 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400 backdrop-blur-sm sm:mb-5 sm:text-xs">
                             {{ $slide['badge'] }}
                         </p>
 
-                        <h1 class="text-[1.85rem] font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                        <h1 class="text-[1.85rem] font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl">
                             @foreach ($slide['words'] as $wi => $word)
                                 <span class="hero-word" style="--word-i: {{ $wi }}">{{ $word }}{!! $loop->last ? '' : '&nbsp;' !!}</span>
                             @endforeach
                         </h1>
 
-                        <p class="mt-3 max-w-xl text-[13px] leading-relaxed text-white/75 sm:mt-5 sm:text-lg">
+                        <p class="mt-2 max-w-xl text-[13px] leading-relaxed text-white/75 sm:mt-5 sm:text-lg">
                             {{ $slide['sub'] }}
                         </p>
 
-                        <div class="mt-3 flex flex-wrap items-center gap-2 sm:mt-8 sm:gap-3">
+                        <div class="mt-2 flex flex-wrap items-center gap-2 sm:mt-8 sm:gap-3">
                             <a href="{{ $slide['cta'][1] }}"
                                class="group inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3.5 py-2.5 text-xs font-bold text-brand-950 shadow-lg shadow-gold-500/25 transition hover:bg-gold-400 hover:shadow-xl hover:shadow-gold-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm">
                                 {{ $slide['cta'][0] }}
@@ -97,12 +97,12 @@
                         </div>
                     </div>
 
-                    <div class="mt-3 rounded-2xl border border-white/15 bg-white/10 p-3 shadow-xl shadow-brand-950/30 backdrop-blur-md sm:mt-8 sm:p-6">
+                    <div class="mt-2 rounded-2xl border border-white/15 bg-white/10 p-3 shadow-xl shadow-brand-950/30 backdrop-blur-md sm:mt-8 sm:p-6">
                         <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400 sm:text-xs">{{ $slide['card']['kicker'] }}</p>
-                        <h2 class="mt-1 text-[15px] font-bold leading-snug text-white sm:mt-1.5 sm:text-xl">{{ $slide['card']['title'] }}</h2>
+                        <h2 class="mt-0.5 text-[15px] font-bold leading-snug text-white sm:mt-1.5 sm:text-xl">{{ $slide['card']['title'] }}</h2>
                         <p class="mt-1 text-xs leading-relaxed text-white/75 sm:text-sm">{{ $slide['card']['text'] }}</p>
                         <a href="{{ $slide['card']['cta'] }}"
-                           class="mt-2 inline-flex items-center gap-2 rounded-lg border border-gold-400/30 bg-brand-950/30 px-3.5 py-2 text-[11px] font-semibold text-gold-400 backdrop-blur-sm transition hover:bg-brand-950/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 sm:mt-4 sm:px-4 sm:py-2.5 sm:text-sm">
+                           class="mt-1.5 inline-flex items-center gap-2 rounded-lg border border-gold-400/30 bg-brand-950/30 px-3.5 py-2 text-[11px] font-semibold text-gold-400 backdrop-blur-sm transition hover:bg-brand-950/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 sm:mt-4 sm:px-4 sm:py-2.5 sm:text-sm">
                             <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                             </svg>
