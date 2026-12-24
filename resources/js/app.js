@@ -21,6 +21,19 @@ function initHero() {
         fills.forEach((f, n) => f.classList.toggle('is-active', n === index));
     };
 
+    // hide per-slide loader once its image has loaded (covers cached + late loads)
+    slides.forEach((slide) => {
+        const img = slide.querySelector('img');
+        const loader = slide.querySelector('[data-slide-loader]');
+        if (!img || !loader) return;
+        const done = () => loader.classList.add('hidden');
+        if (img.complete && img.naturalWidth > 0) done();
+        else {
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+        }
+    });
+
     const play = () => {
         clearInterval(timer);
         if (paused || reduced) return;
