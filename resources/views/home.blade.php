@@ -12,7 +12,7 @@
                     'badge' => 'UWISAF • Al Furqon Palembang',
                     'words' => ['Setiap', 'Rupiah', 'Menjadi', 'Ladang', 'Pahala', 'yang', 'Mengalir'],
                     'sub' => 'Unit Wakaf, Infaq dan Shodaqoh Al Furqon Palembang, menghimpun kebaikan umat untuk pendidikan, kemanusiaan, dan dakwah.',
-                    'cta' => ['Bismillah, Saya Mau Donasi', route('donations.create', 'wakaf-lahan-smait-alfurqon')],
+                    'cta' => ['Donasi Sekarang', route('donations.create', 'wakaf-lahan-smait-alfurqon')],
                     'card' => [
                         'kicker' => 'Wakaf • Infaq • Shodaqoh',
                         'title' => 'Program Wakaf Infaq Shodaqoh Al-Furqon',
@@ -66,7 +66,7 @@
                     </div>
                 </div>
 
-                <div class="hero-content relative mx-auto flex min-h-[calc(100svh-65px)] max-w-7xl flex-col justify-between px-4 pb-28 pt-10 sm:px-6 sm:pb-20 sm:pt-10 lg:px-8">
+                <div class="hero-content relative mx-auto flex min-h-[calc(100svh-65px)] max-w-7xl flex-col justify-between px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-10 lg:px-8">
                     <div class="max-w-3xl">
                         <p class="mb-3 inline-flex rounded-full border border-gold-400/50 bg-brand-950/30 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400 backdrop-blur-sm sm:mb-5 sm:text-xs">
                             {{ $slide['badge'] }}
